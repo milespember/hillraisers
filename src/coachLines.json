@@ -1,0 +1,58 @@
+{
+ "80": [
+  0.08,
+  6.5306122,
+  "Hold the up arrow to accelerate. Press the down arrow to brake. Use the left and right arrows to steer.",
+  [
+   2.18,
+   4.31
+  ]
+ ],
+ "81": [
+  6.7005896,
+  3.4685714,
+  "Leaning left? Tap right. Leaning right? Tap left."
+ ],
+ "82": [
+  10.2591383,
+  3.8268027,
+  "Slow down in the ring! Hold Shift and the right arrow to spin!"
+ ],
+ "83": [
+  14.1759184,
+  2.4073016,
+  "Keep your speed up. Wheelie through the ring!"
+ ],
+ "84": [
+  16.6731973,
+  2.5280272,
+  "Hold Space to lift. Let go at green."
+ ],
+ "85": [
+  19.2912018,
+  2.938322,
+  "You missed it! Swing back around and hit that ring!"
+ ],
+ "86": [
+  22.3195011,
+  2.0664853,
+  "There it is! Let's ride!"
+ ],
+ "87": [
+  24.4759637,
+  3.481678,
+  "Get moving. Hold Space to lift. Let go at green.",
+  [
+   0.96,
+   2.3
+  ]
+ ],
+ "88": [
+  28.047619,
+  3.4021769,
+  "Tap the lit arrow to balance. Too high? Tap X.",
+  [
+   1.84
+  ]
+ ]
+}

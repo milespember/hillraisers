@@ -1,0 +1,322 @@
+/* Shared lettering and motion for the menu, overlays and ride readouts. */
+:root{--quick:cubic-bezier(.18,.81,.24,1);--edge:#89b6d338;--paper:#fffdf2}
+#home{--mode:#6af1db;--slot:0}
+#home[data-slot="1"]{--mode:var(--acid);--slot:1}
+#home[data-slot="2"]{--mode:#ffa44f;--slot:2}
+#home .shade{background:linear-gradient(97deg,#011324cb,transparent 57%),linear-gradient(0deg,#0210229e,transparent 25%)}
+#home main{left:6%;width:30.4em;top:50%;font-size:min(1.18vw,1.69vh)}
+#home .eyebrow{font-size:1.03em;letter-spacing:.21em;gap:.7em;color:#edf4f4}
+#home .eyebrow b{color:var(--acid);opacity:1}
+#home .eyebrow span{width:2.2em;transform:skewX(-30deg)}
+#home #menuTitle{width:28em;height:13.76em;margin:.87em 0 1.16em -.55em}
+#rideModes{--row:5.32em;--space:.53em;position:relative;gap:var(--space);width:100%}
+#rideModes:before{content:"";position:absolute;left:-1em;top:0;width:.32em;height:var(--row);background:var(--mode);transform:translateY(calc((var(--row) + var(--space))*var(--slot))) skewX(-8deg);box-shadow:0 0 16px color-mix(in srgb,var(--mode) 60%,transparent);transition:transform .29s var(--quick),background .18s}
+#rideModes button{--tint:var(--acid);isolation:isolate;position:relative;height:var(--row);transform:skewX(-8deg);padding:0 1.25em;gap:1.08em;overflow:hidden;border:1px solid #b0d4f045;font:inherit;letter-spacing:0;text-align:left;background:linear-gradient(107deg,#102941f7,#061627f5 90%);color:var(--paper);transition:color .16s,border-color .2s,translate .24s var(--quick),scale .14s}
+#rideModes #raceBtn{--tint:#ffa44f}
+#rideModes #hooligan{--tint:#6af1db}
+#rideModes button:before,#rideModes button:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#rideModes button:before{background:linear-gradient(110deg,var(--tint) 48%,color-mix(in srgb,var(--tint) 76%,white));transform-origin:left;transform:scaleX(0);transition:transform .2s var(--quick)}
+#rideModes button:after{left:auto;width:7em;opacity:.07;transform:skewX(-19deg);background:repeating-linear-gradient(90deg,currentColor 0 .6em,transparent .6em 1em);mask-image:linear-gradient(90deg,transparent,#000)}
+#rideModes button svg{width:2em;height:2em;color:var(--tint);stroke-width:1.95;transition:color .15s,scale .21s var(--quick)}
+#rideModes button span{display:grid;gap:.15em;font:italic 1.92em/.99 Race;letter-spacing:.012em;transform:skewX(6deg)}
+#rideModes small{font:1em/1.12 Cond;font-size:.62em;color:#c5d8e8;letter-spacing:.012em;text-transform:none}
+#rideModes button kbd{color:#f6f9ff;font:1.17em/1 Cond;width:1.78em;height:1.78em;display:grid;place-items:center;padding:0;background:#f3fbff10;border-color:#e5eeff58;box-shadow:0 2px #0005}
+#rideModes button.active{translate:.42em 0;background:#0a1a29;color:#061625;border-color:var(--tint);box-shadow:0 .35em 1.45em #0208114d}
+#rideModes button.active:before{transform:scaleX(1)}
+#rideModes button.active :is(small,svg,kbd){color:inherit}
+#rideModes button.active svg{scale:1.1}
+#rideModes button.active kbd{background:#071524;color:var(--tint);border-color:#071524}
+#rideModes button:active{scale:.976}
+#rideModes button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#home .duo{margin-top:1.18em;width:100%;justify-content:space-between;font:1.19em Cond;gap:.3em}
+#home .duo button{padding:.23em 0;gap:.42em;transition:color .16s,translate .2s}
+#home .duo button:hover{translate:0 -2px}
+#home .duo svg{width:1.18em;height:1.18em;color:var(--mode)}
+#home .duo kbd{font-size:.83em;padding:.08em .32em}
+@media(max-aspect-ratio:5/4){
+ #home main{font-size:min(1.47vw,1.66vh)}
+}
+@media(max-aspect-ratio:4/5){
+ #home main{top:auto;bottom:11%;transform:none;width:32em;max-width:88vw;font-size:min(2.7vw,1.46vh)}
+ #home .shade{background:linear-gradient(0deg,#031223 11%,#02132870 52%,transparent 79%)}
+ #home #art{object-position:79% 0;height:82%}
+ #home .eyebrow,#record{display:none}
+ #home #menuTitle{margin-bottom:.68em}
+ #rideModes{--row:5.8em}
+}
+@media(max-height:510px) and (min-aspect-ratio:5/4){
+ #home main{font-size:min(1.49vw,2vh);top:49%}
+ #home .brand,#home .eyebrow,#home #record{display:none}
+ #home #menuTitle{width:24em;height:11.8em}
+ #home .duo{font-size:1.47em}
+}
+/* Pause, settings and controls share a bright leading edge and dark raised rows. */
+#overlay:not(:has(#mapPanel:not([hidden]))){background:radial-gradient(ellipse at 49% 42%,#081b30a1,#020a14d9 96%);backdrop-filter:blur(8px) saturate(.78)}
+#overlay .panel{--stripe:var(--acid);--pad:clamp(22px,3.3vw,42px);position:relative;isolation:isolate;max-height:94dvh;scrollbar-width:thin;scrollbar-color:#54738a #091626;background:radial-gradient(ellipse at 93% -14%,#23435a 0%,transparent 52%),linear-gradient(128deg,#11273a,#071421 60%);border:1px solid #7393a752;box-shadow:0 22px 86px #000a;border-radius:6px}
+#overlay .panel:before,#overlay .panel:after{content:"";position:absolute;inset:0 0 auto;pointer-events:none;z-index:-1}
+#overlay .panel:before{height:4px;background:linear-gradient(90deg,var(--stripe) 20%,transparent 86%);transform-origin:left}
+#overlay .panel:after{left:auto;width:40%;height:126px;background:repeating-linear-gradient(115deg,#a0cde51a 0 3px,transparent 3px 10px);mask-image:radial-gradient(ellipse at top right,#000,transparent 75%)}
+#overlay .panel>.eyebrow{display:flex;text-transform:uppercase;letter-spacing:.2em;font:clamp(13px,1.09vw,19px)/1.05 Cond;color:var(--stripe)}
+.panel>.eyebrow:before,.panel h3:after{content:"";display:inline-block;transform:skew(-26deg);height:.76em;width:1.73em;background:repeating-linear-gradient(90deg,currentColor 0 23%,transparent 23% 36%)}
+#overlay .panel>h2{margin:.13em 0 .38em -.025em;font-size:clamp(47px,min(6vw,8.5vh),84px);line-height:.95;color:var(--paper);text-shadow:0 .045em #04111e;transform:skew(-5deg)}
+#overlay .panel h3{display:flex;align-items:center;gap:.85em;letter-spacing:.11em;font:18px/1.25 Cond;text-transform:uppercase;margin:0 0 .52em;color:var(--stripe)}
+#overlay .panel h3:after{flex:1;height:1px;background:#8cacc841}
+#overlay :is(#pausepanel,#settings,#instructions){width:min(92vw,800px);padding:clamp(20px,4.1vh,42px) var(--pad)}
+#overlay .panel :is(.primary,.setupActions button,.pauseNav button,.pitStop>button,#muteAll,#more,#finishHome,#rideOn,#nextTrial){position:relative;isolation:isolate;overflow:hidden;transition:background .17s,color .15s,border-color .18s,scale .14s}
+#overlay .panel .primary{color:var(--ink);font:italic 23px/.98 Race;background:var(--acid);padding-inline:1.2em;letter-spacing:.03em}
+#overlay .panel .primary:hover{background:var(--paper)}
+#overlay .panel .primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+#overlay .panel .primary:focus-visible{background:white;box-shadow:inset 0 0 0 3px var(--acid)}
+#overlay .panel button:active{scale:.975}
+#overlay .panel kbd{min-width:1.58em;font-size:15px;line-height:1.2;padding:.13em .37em;text-align:center}
+#overlay .panel button:not(.primary):not(.deck button):is(:hover,:focus-visible){background-color:#92c7fa1c;border-color:var(--stripe);color:var(--stripe)}
+#pausepanel .pauseGrid,#settings .setupGrid,#instructions .commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.8vw,38px)}
+body[data-game=trial] :is(#pausepanel,#results){--stripe:#ffab4f}
+body[data-game=hooligan] :is(#pausepanel,#over){--stripe:#65edd2}
+#rideStats{display:flex;gap:1.4em;background:#020f1b85;padding:13px 0;border-block:1px solid var(--edge);margin:0 0 1.23em;font-size:16px}
+#rideStats>div{flex:1;padding-left:1.2em;border-left:1px solid var(--edge)}
+#rideStats>div:first-child{border:0}
+#rideStats small{display:block;font:14px/1.2 Cond;color:#bbcedd;letter-spacing:.11em;text-transform:uppercase}
+#rideStats b{display:block;color:white;font:italic 28px/1 Race;margin-top:.17em}
+#rideStats>div:last-child b{color:var(--stripe)}
+#pausepanel :is(.pitStop,.pauseNav){min-width:0}
+#pausepanel :is(.pauseNav,.pitStop)>button,#settings #muteAll,#settings .setupActions button,#results>button{font:18px Cond;letter-spacing:.045em;border-bottom:1px solid var(--edge);padding:0 .74em;gap:.76em;height:clamp(42px,6.25vh,58px)}
+#pausepanel :is(.pauseNav,.pitStop)>button:not(.primary),#settings #muteAll,#settings #replay{justify-content:flex-start}
+#pausepanel :is(.pauseNav,.pitStop)>button>svg,#settings :is(#muteAll,#replay)>svg{width:1.1em;height:1.1em;color:var(--stripe)}
+#pausepanel :is(.pauseNav,.pitStop) kbd,#settings #muteAll kbd{margin-left:auto}
+#pausepanel #resume{margin:0 0 .3em;height:clamp(50px,7.3vh,68px);font:italic 25px Race;padding-inline:1.05em}
+#pausepanel #resume svg{color:inherit}
+#pausepanel #mix{margin:0 0 .46em;border:1px solid var(--edge);background:#031221bf;padding:14px;border-radius:4px}
+#pausepanel #mix .deck{width:100%;justify-content:space-between;gap:0}
+#pausepanel #mix .song{flex:1;min-width:0}
+#pausepanel #mix .deck button{flex:none;width:34px;height:36px;padding:0;justify-content:center;border:0}
+#pausepanel #mix label{margin-top:.74em}
+#pausepanel #mix input{min-width:0;flex:1;margin:0}
+#pausepanel #leave{color:#bacfdd}
+#pausepanel #finish{color:var(--stripe)}
+#pausepanel :is(#reset,#finish,#quitTrial):before{content:"";width:.45em;height:.45em;border:2px solid currentColor;border-left:none;border-bottom:none;transform:rotate(45deg);margin-inline:.26em .35em;opacity:.8}
+#overlay #settings{width:min(94vw,880px)}
+#settings label,#settings #muteAll{height:clamp(43px,6.45vh,57px);font:18px Cond;border-bottom:1px solid var(--edge);gap:6px}
+#settings output{color:var(--acid);text-align:right;width:2.3em}
+#settings #muteAll{padding:0}
+#settings #qualityNote{margin:.52em 0 0;display:block;color:#ffc583}
+#settings .setupActions{display:flex;align-items:center;gap:2em;margin-top:1.65em}
+#settings .setupActions button{width:50%;margin:0}
+#settings #replay{border:1px solid #59778982;border-radius:4px;justify-content:center;background-color:#45648333}
+#settings #done{justify-content:space-between;font:italic 23px Race;padding:0 1.28em}
+.panel :is(#musicLevel,#master,#radioLevel,#crewVolume){accent-color:var(--acid);cursor:pointer;height:1.6em;min-width:0}
+#overlay #instructions{width:min(94vw,918px);padding-block:clamp(19px,3.7vh,34px)}
+#overlay #instructions #back{position:absolute;right:var(--pad);top:clamp(21px,4.5vh,48px);width:auto;gap:.85em;height:42px;margin:0;font:italic 19px Race}
+#instructions .commands>div{display:block;border:none;padding:0}
+#instructions .commands>div>div{display:grid;grid-template-columns:30% 1fr;gap:.55em;min-height:clamp(30px,4.35vh,42px);border-top:1px solid #a3cae01e;padding:.12em .15em;color:#eaf3ff;font:clamp(15px,1.3vw,18px)/1.12 Cond}
+#instructions .commands b{font:1em/1.1 Cond;text-transform:uppercase;width:max-content;min-width:1.85em;padding:.14em .42em .2em;border-radius:4px;text-align:center;color:var(--paper);border:1px solid #a9c5d84d;background:#233c52;box-shadow:inset 0 -2px #091622}
+#overlay #results{width:min(92vw,530px)}
+#overlay #results #resultTime{margin-bottom:.19em}
+#results #raceMedal{font-size:1em;gap:1.2em}
+#results #breakdown{background:#03142480;padding:1em .75em}
+#results #board .hot{box-shadow:inset 3px 0 var(--acid);background:linear-gradient(90deg,#b3f61f24,#d7ff6410)}
+#results #more,#results #rideOn,#results #finishHome{height:clamp(32px,5.2vh,53px)}
+#results #board:empty{display:none}
+#results #retry{font-size:21px}
+#results #delta{font-size:20px}
+#overlay #over #figures>div{position:relative}
+#over .pb strong{color:#f0ff8c}
+#over #tripLength{letter-spacing:.01em}
+/* Keep the floating tools clear of modal actions and scrollbars. */
+@media(max-width:1230px),(max-height:550px){
+ body:has(#overlay:not([hidden])) .tools{display:none}
+}
+@media(max-width:740px){
+ #overlay :is(#pausepanel,#settings,#instructions){--pad:20px;width:min(94vw,520px)}
+ #pausepanel .pauseGrid,#settings .setupGrid,#instructions .commands{grid-template-columns:100%;gap:20px}
+ #overlay #settings{padding-block:18px}
+ #settings .setupGrid{gap:13px}
+ #settings label,#settings #muteAll{height:clamp(37px,5.05vh,46px)}
+ #settings .setupActions{gap:10px;margin-top:14px}
+ #settings .setupActions button{height:42px}
+ #settings #replay,#settings #done{font-size:16px;padding-inline:12px}
+ #settings #done{font-size:19px}
+ #overlay #instructions #back{font-size:16px;top:15px;gap:.35em}
+ #overlay #instructions h2{font-size:clamp(34px,10vw,48px)}
+ #instructions .commands>div>div{font-size:16px}
+ #rideStats{gap:0;font-size:13px}
+ #rideStats b{font-size:20px}
+ #rideStats small{font-size:12px}
+ #rideStats>div{padding-left:.54em}
+ #overlay #over .primary{font-size:18px}
+}
+@media(max-height:660px){
+ #overlay :is(#pausepanel,#settings,#instructions){padding-block:16px;max-height:96dvh}
+ #overlay .panel>h2{font-size:40px}
+ #rideStats{margin-bottom:.7em;padding:8px 0}
+ #rideStats b{font-size:21px}
+ #pausepanel :is(.pauseNav,.pitStop)>button,#settings label,#settings #muteAll{height:38px;font-size:16px}
+ #pausepanel #resume{height:43px}
+ #instructions .commands>div>div{min-height:26px;font-size:14px}
+ #instructions .commands b{padding:.07em .3em .11em}
+}
+/* The start signal leaves the full road visible once the timer starts. */
+#hud #countdown{--lit:#ff964a;top:39%;font-size:min(14.5vh,10.8vw);display:grid;place-items:center;isolation:isolate;text-align:center;width:1.42em;height:1.42em;line-height:1;color:#fffced;border-radius:50%;background:radial-gradient(circle,#03111ff2 6%,#041424dc 64%,#01071488 65%);box-shadow:0 .05em .37em #0511207a}
+#countdown:before,#countdown:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#countdown:before{background:conic-gradient(var(--lit) var(--arc,0deg),#ffffff4f 0);mask:radial-gradient(closest-side,transparent 92%,black 93%)}
+#countdown:after{inset:-.07em;background:repeating-conic-gradient(#fff9 0 1deg,transparent 1deg 7.5deg);mask:radial-gradient(closest-side,transparent 96%,black 97%)}
+#startNumber{display:block;font:italic .91em/1 Race;padding-right:.08em;text-shadow:0 .045em 0 #132532,0 .065em 0 var(--lit)}
+#lights{position:absolute;bottom:calc(100% + .12em);display:flex;gap:.04em;padding:.045em .065em;transform:skew(-16deg);background:#041424dc}
+#lights i{display:block;width:.17em;height:.056em;min-height:4px;background:#b3cff044}
+#hud #countdown[data-tick="0"]{--lit:var(--acid)}
+#countdown[data-tick="0"] #startNumber{font-size:.77em;color:var(--lit);text-shadow:0 .045em #001022}
+#countdown #lights i:first-child,#countdown:not([data-tick="3"]) #lights i:nth-child(2),#countdown:is([data-tick="1"],[data-tick="0"]) #lights i{background:var(--lit);box-shadow:0 0 10px var(--lit)}
+#hud{--ui:var(--acid);--shade:linear-gradient(112deg,#061627f7,#0a1c30ea)}
+body[data-game=trial] #hud{--ui:#7cecff}
+body[data-game=hooligan] #hud{--ui:#74f4d9}
+#hud .cluster,#hud #goal,#hud #hint,#hud #street{background:var(--shade);border-radius:4px;box-shadow:inset 0 1px #ffffff1d,0 4px 20px #030f1a30}
+#hud .cluster{border-left:3px solid var(--ui)}
+#hud .cluster .inline svg,#hud #rideLabel{color:var(--ui)}
+#hud #timer{letter-spacing:.015em;text-shadow:0 2px #020d1a}
+#hud #rideLabel{letter-spacing:.068em}
+#hud #barTrack{margin-top:.45em;height:4px}
+#hud #raceProgress{background:var(--ui);box-shadow:0 0 7px #8dfbff8c}
+#hud #street{padding:.53em .88em .56em 1em;background:linear-gradient(100deg,#051729ed,#041a30c2);border-left:3px solid var(--ui)}
+#hud #street small{color:var(--ui);font-size:.78em;line-height:1.12;margin-bottom:.2em;text-transform:uppercase}
+#hud #street strong{line-height:1.1}
+/* Keep long route names clear of the opening controls in chase views. */
+body:not(.riding) #hud:has(#hint:not([hidden])) #street{bottom:max(calc(var(--gap) + .5em),calc(3% + 3.4em))}
+#hud #goal{--cue:var(--acid);padding:.63em .87em;gap:.77em}
+body[data-game=trial] #hud #goal{--cue:var(--ui)}
+body[data-game=trial] #hud #goal[data-cue=jump]{--cue:#ffa839}
+body[data-game=trial] #hud #goal[data-cue=bonus]{--cue:#ffce56}
+body[data-game=trial] #hud #goal[data-cue=brake]{--cue:#ff8266}
+#hud #goal #dir{stroke-width:2.75;background:color-mix(in srgb,var(--cue) 13%,transparent);padding:.17em;border-radius:50%;width:1.52em;height:1.52em}
+#hud #goal #what{font-size:.86em;letter-spacing:.105em}
+#hud #goal #target{line-height:1.17}
+#hud #goal #meters{padding-left:.78em;font-variant-numeric:tabular-nums}
+#hud #goal #following{background:#0a2035f5;border-left:3px solid var(--ui)}
+#hud :is(#points,#alarm):not(:empty){--signal:var(--acid);isolation:isolate;max-width:72vw;text-align:center;text-shadow:0 2px #041628}
+#hud :is(#alarm,#points):not(:empty):before{content:"";position:absolute;inset:-.13em -.72em -.16em;z-index:-1;transform:skew(-12deg);background:linear-gradient(100deg,#051321cb,#061825f5 42%,#051321cb);box-shadow:inset .09em 0 currentColor,inset -.09em 0 currentColor;border-radius:2px}
+#hud :is(#points,#alarm).faded{pointer-events:none}
+#hud #mini{border:2px solid #e3f0fcdb;box-shadow:0 0 0 4px #071a2ab5,0 7px 25px #02080f66}
+#hud :is(#camBtn,#pause),.tools button,.deck{border-color:#8eabc55e;background:#051628e8}
+#hud :is(#camBtn,#pause):hover,.tools button:hover{background:#25465b}
+#mapRail :is(#trialList,#startList,#matches) button{position:relative;transition:color .18s,background-color .18s,box-shadow .18s}
+#mapRail :is(#trialList,#startList) button.active{background:linear-gradient(95deg,#ff8a352d,#ff8a3508)}
+#mapRail :is(#trialList,#startList) button.active i{transition:scale .22s var(--quick);scale:1.08}
+#mapRail nav button{transition:background-color .18s,color .18s,border-color .2s}
+#mapStage #pick{background:linear-gradient(110deg,#061727fa,#0a1925f5);border-color:#9fbdce50;border-left-color:var(--orange)}
+#loading:not([hidden]){font-size:clamp(21px,3.1vw,52px);background:radial-gradient(ellipse at 50% 44%,#112b42,#030c15);text-align:center;gap:.56em;padding:0 6vw;color:var(--paper)}
+#loading:before,#loading:after{content:"";justify-self:center;transform:skewX(-22deg);background:var(--acid)}
+#loading:before{width:2em;height:.78em;background:repeating-linear-gradient(90deg,var(--acid) 0 23%,transparent 23% 36%)}
+#loading:after{width:min(70vw,10em);height:3px;background:linear-gradient(90deg,#ffffff22 15%,var(--acid) 45%,var(--acid) 50%,#ffffff22 65%);background-size:250% 100%}
+/* Avoid transform on the HUD root or the atlas canvas: their screen
+   coordinates also drive map hit tests and the rear direction markers. */
+@media(prefers-reduced-motion:no-preference){
+ #home:not([hidden]):not([inert]) #art{animation:cityBreathe 16s ease-in-out infinite alternate;transform-origin:74% 36%}
+ #home:not([inert]) :is(.duo){animation:rowReveal .31s var(--quick) both}
+ #home:not([inert]) #rideModes button.active span{animation:pickName .32s var(--quick)}
+ #overlay .panel:not([hidden]){animation:surfaceIn .33s var(--quick)}
+ #overlay .panel:not([hidden]):before{animation:raceEdge .49s .05s var(--quick) both}
+ #overlay .panel:not([hidden]) :is(h2,.eyebrow){animation:rowReveal .36s var(--quick) backwards}
+ #overlay .panel .primary:hover:after{transition:transform .44s ease;transform:translateX(110%)}
+ #overlay>.panel:not([hidden]) :is(.pauseNav,.pitStop,.setupGrid,.commands,#figures,#breakdown,#board,#rideStats)>*{animation:rowReveal .34s var(--quick) backwards;animation-delay:calc(var(--order,0)*36ms)}
+ :is(.pauseNav,.pitStop,.setupGrid,.commands,#figures,#breakdown,#board,#rideStats)>:nth-child(2){--order:1}
+ :is(.pauseNav,.pitStop,#figures,#breakdown,#board,#rideStats)>:nth-child(3){--order:2}
+ :is(.pauseNav,.pitStop,#figures,#breakdown,#board,#rideStats)>:nth-child(4){--order:3}
+ :is(.pauseNav,.pitStop,#figures,#board)>:nth-child(n+5){--order:4}
+ #results:not([hidden]) #finishMedal{animation:medalIn .41s .13s var(--quick) backwards}
+ #mapPanel:not([hidden]) :is(#mapTitle,#lookup,#courses,#trialBrief,#pick:not([hidden])){animation:rowReveal .34s var(--quick) backwards}
+ #mapRail :is(#trialList,#startList) button.active>span{animation:pickName .24s var(--quick)}
+ #hud:not([hidden]) :is(.cluster,#street,#goal:not([hidden]),#hint:not([hidden])){animation:rowReveal .29s var(--quick) backwards}
+ #hud:not([hidden]) :is(#pause,#camBtn,#crewKey,.deck){animation:surfaceIn .32s var(--quick) backwards}
+ #hud:not([hidden]) #mini{animation:mapIn .35s var(--quick) backwards}
+ #loading:not([hidden]):after{animation:streetLoad 1.12s linear infinite}
+}
+@keyframes streetLoad{from{background-position:100%}to{background-position:0}}
+@keyframes cityBreathe{to{scale:1.033}}
+@keyframes surfaceIn{from{opacity:.24;scale:.965}to{opacity:1;scale:1}}
+@keyframes rowReveal{from{opacity:.22;translate:-14px 0}to{opacity:1;translate:0 0}}
+@keyframes pickName{from{translate:-10px 0}60%{translate:3px 0}to{translate:0}}
+@keyframes raceEdge{from{scale:0 1}to{scale:1}}
+@keyframes medalIn{from{scale:1.7;rotate:-6deg;opacity:0}60%{scale:.91}to{scale:1;opacity:1}}
+@keyframes mapIn{from{opacity:0;scale:.87}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){
+ #rideModes:before,#rideModes button,#rideModes button:before,#rideModes button svg,#home .duo button,#home .location button,#overlay .panel,#overlay .panel button,#mapRail button{transition:none}
+ #hud #countdown:before{background:#fff7}
+}
+
+#pausePlace{position:absolute;right:var(--pad);top:clamp(26px,5.4vh,58px);max-width:43%;text-align:right;text-transform:uppercase}
+#pausePlace small,#pausePlace strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pausePlace small{letter-spacing:.16em;color:var(--stripe);font:14px/1.25 Cond}
+#pausePlace strong{margin-top:.1em;font:italic clamp(20px,2.4vw,30px) Race}
+@media(max-width:550px){#pausePlace{display:none}}
+#mapPanel #mapRail{background:linear-gradient(157deg,#162c40,#091928 53%,#061421)}
+#mapPanel #mapTitle{letter-spacing:.035em}
+#mapPanel #courses nav button.active{color:var(--paper);background:#2c4659;box-shadow:inset 0 -2px var(--orange)}
+#mapPanel #mapRail :is(#trialList,#startList) button.active{background:linear-gradient(100deg,#ff91463d,#ff842609);color:#fffaf1;box-shadow:inset 3px 0 var(--orange)}
+#mapPanel #trialList button.active i{background:#ff923b;color:#061729;border-color:var(--orange)}
+#mapPanel #trialList button.active small{color:#f4d6bc}
+#mapPanel #mapRail :is(#trialList,#startList) button.active:after{font:22px Race;color:var(--orange);opacity:1}
+#mapPanel #trialList button.active svg{stroke-width:2.45}
+#mapPanel #trialBrief{background:linear-gradient(105deg,#42688724,transparent);padding-inline:10px}
+#mapPanel #rideHere{transition:color .15s,background-color .16s,scale .18s}
+#mapPanel #rideHere:hover{scale:1.035}
+@media(prefers-reduced-motion:no-preference){
+ #trialList button.active polyline{stroke-dasharray:1;animation:traceRoute .57s var(--quick)}
+ #pausepanel:not([hidden]) #pausePlace{animation:rowReveal .33s .04s var(--quick) backwards}
+}
+@keyframes traceRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* Quick ride and crew placement are independent targets in the same row. */
+#mapPanel #courses nav button{padding:0 .1em;white-space:nowrap}
+#courses [data-group="1"]{flex:1.26}
+#courses [data-group="2"]{gap:.35em}
+#mapPanel #rideActions kbd{font:15px/1 Cond;letter-spacing:0;color:inherit;border:1px solid currentColor;min-width:1.32em;padding:.15em .25em;text-align:center;background:none}
+#mapPanel #rideActions :is(#crewHere,#rideHere){gap:.5em}
+#mapPanel #crewHere svg{width:1.21em;height:1.21em}
+#mapPanel #crewHere:not(.primary){color:#83fbe7;border-color:#65d9c599}
+#mapPanel[data-crew-start=true]{--orange:#6af1db}
+#mapPanel[data-crew-start=true] #mapStage #pick{border-left-color:#6af1db}
+#mapPanel[data-crew-start=true] #pickMode{color:#6af1db}
+#mapPanel[data-crew-start=true] #mapRail #startList button.active{box-shadow:inset 3px 0 var(--orange);background:linear-gradient(95deg,#63ffdd27,transparent)}
+#mapPanel[data-crew-start=true] #startList button.active i{color:#071722;background:#6af1db;border-color:#6af1db}
+#mapPanel[data-crew-start=true] #freeTab{background:linear-gradient(transparent,#6af1db1c)}
+#mapPanel[data-crew-start=true] #crewHere{order:2;background:#6af1db;color:#061b29}
+#mapPanel[data-crew-start=true] #crewHere:hover{background:white}
+#mapPanel #crewHere.primary svg{stroke-width:2}
+@media(max-width:1150px){
+ #mapPanel #rideActions kbd{font-size:13px}
+ #mapPanel #crewHere svg{display:none}
+ #mapPanel #courses nav button{font-size:14px}
+ #mapPanel #mapHelp{font-size:14px}
+}
+
+/* The home screen chooses a mode. Its map owns the starting point and light. */
+#home #menuTitle{margin:0 0 2.25em -.5em}
+#home .duo{justify-content:flex-start;gap:2.2em;margin:1.52em 0 0 .32em}
+#home .duo button{color:#dceaf5;text-shadow:0 2px 5px #001422}
+#home .duo button:is(:hover,:focus-visible){color:var(--mode)}
+#pickerTitle,#placeFilters{display:none}
+#mapPanel[data-picker=free]{--orange:#dafe2e}
+#mapPanel:not([data-picker=""]) :is(#mapTitle,#mapRail>nav,#layers,#mapRadio,#cityInset){display:none}
+#mapPanel:not([data-picker=""]) #pickerTitle{
+ display:grid;justify-items:start;gap:.4em;padding:clamp(15px,3vh,34px) 0 .5em;text-transform:uppercase
+}
+#pickerMode{color:var(--orange);font:clamp(14px,1.12vw,21px) Cond;letter-spacing:.18em;display:flex;align-items:center;gap:.65em}
+#pickerMode:before{content:"";height:.65em;width:1.5em;transform:skew(-23deg);background:repeating-linear-gradient(90deg,currentColor 0 21%,transparent 21% 38%)}
+#pickerPrompt{font:italic clamp(25px,2.21vw,39px)/1 Race;letter-spacing:.01em}
+#mapPanel:not([data-picker=""]) #placeFilters{display:flex;gap:.25em;margin:6px 0 12px}
+#mapPanel #placeFilters button{flex:1;font:clamp(15px,1.11vw,21px) Cond;letter-spacing:.055em;height:2em;background:#aecbef0c;border:1px solid #bddbff38;border-radius:3px}
+#mapPanel #placeFilters button:hover{border-color:var(--orange)}
+#mapPanel #placeFilters [aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#071b25}
+#mapPanel:not([data-picker=""]) #mapRail #startList button.active{box-shadow:inset 3px 0 var(--orange);background:linear-gradient(102deg,color-mix(in srgb,var(--orange) 15%,transparent),transparent)}
+#mapPanel:not([data-picker=""]) #startList i{color:#d5e6f5;border-color:#9cc7ea52}
+#mapPanel:not([data-picker=""]) #startList :is(.active,:hover) i{background:var(--orange);color:#051822}
+#mapPanel:not([data-picker=""]) #pickMode{color:var(--orange)}
+#mapPanel:not([data-picker=""]) #pick{border-left-color:var(--orange)}
+#mapPanel:not([data-picker=""]) #mapLight{display:flex}
+#mapPanel:not([data-picker=""]) #atlasKeys{padding:14px 0}
+@media(max-height:640px){
+ #mapPanel:not([data-picker=""]) #pickerTitle{gap:.2em;padding:12px 0 2px}
+ #mapPanel:not([data-picker=""]) #mapHelp{margin:6px 0 0}
+ #mapPanel:not([data-picker=""]) #atlasKeys{padding:8px 0}
+ #mapPanel:not([data-picker=""]) #placeFilters{margin-bottom:6px}
+ #home #menuTitle{margin-bottom:1.4em}
+}

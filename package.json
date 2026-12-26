@@ -1,0 +1,33 @@
+{
+  "name": "hill-raisers-sf",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hill Raisers on the Ride Around SF city",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node tools/verify-city.mjs",
+    "verify:city": "node tools/verify-city.mjs",
+    "check": "tsc --noEmit",
+    "preview": "vite preview",
+    "city:fit": "node tools/city-fit.mjs --write",
+    "city:audit": "node tools/city-fit.mjs",
+    "city:update": "python3 tools/update-city.py",
+    "city:check": "node ride-hints-test.mjs && node tricks-test.mjs && node rings-test.mjs && node meet-route-test.mjs && node voice-bank-test.mjs && node tools/city-fit.mjs && tsc --noEmit && vite build && node tools/verify-city.mjs && python3 tools/city-playtest.py",
+    "startup:check": "python3 tools/city-playtest.py devices radio titles",
+    "radio:check": "node voice-bank-test.mjs && node headset-test.cjs && node heat-test.mjs && node spotter-test.mjs && node pursuit-test.mjs && node cutoff-test.mjs && python3 tools/city-playtest.py helmet meetup crew-offers intercom banter drive-ui escape crew-life crew-sideshow patrols survival",
+    "city:drive": "python3 tools/city-playtest.py"
+  },
+  "dependencies": {
+    "earcut": "^3.2.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

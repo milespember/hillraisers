@@ -1,0 +1,3 @@
+Hill Raisers SF uses the supplied Orcas Island TT motorcycle engine, the Hill Raisers game and artwork, and Ride Around SF by Asadbek Noyibjonov.
+Ride Around SF source and notices are preserved separately. See LICENSE, DATA-LICENSE.md and ../credits.json.
+Motorcycle environment texture from Poly Haven (CC0). Barlow fonts under the SIL OFL.

@@ -1,0 +1,85 @@
+body:not([data-game=hooligan]) #rear{display:none}
+#hud #rear{inset:0;pointer-events:none}
+body[data-game=hooligan] #hud :is(#goal,#risk),body[data-game=hooligan] #hud:not(.chased) #ringTask{top:max(41px,var(--gap))}
+body[data-game=hooligan] #hud:not(.chased) #balanceMeter{top:max(116px,calc(var(--gap) + 5em))}
+body[data-game=hooligan] #hud.chased #balanceMeter{top:max(150px,calc(var(--gap) + 6em))}
+body[data-game=hooligan] #hud:has(#rear.has-left) #street{display:none}
+#hud #ram[data-side=left]{left:114px}
+#hud #ram[data-side=right]{right:114px}
+.rearTag{position:absolute;left:-50px;top:-15px;width:100px;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;
+ white-space:nowrap;color:var(--accent);background:linear-gradient(115deg,#071523f5,#0b1726eb);border-radius:6px;padding:6px 3px;
+ box-shadow:0 3px 9px #0006,inset 0 -2px var(--accent);font:16px/1 Cond;text-transform:uppercase}
+.rearTag svg{flex:none;height:18px;width:18px;filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 45%,transparent))}
+.rearTag b{font:italic 17px/1 Race;letter-spacing:.035em}
+.rearTag small{color:white;font-size:13px;min-width:23px;text-align:center}
+.rearTag.unit{background:linear-gradient(110deg,#441f2ced,#0a203afa);box-shadow:0 3px 11px #001a, inset 0 -2px #ff6255}
+.rearTag.unit:after{content:'';position:absolute;bottom:0;right:0;width:50%;height:2px;background:#50c5ff;border-radius:2px}
+.rearTag.ahead{box-shadow:0 3px 9px #0006,inset 0 2px var(--accent)}
+.rearTag.unit.ahead:after{top:0;bottom:auto}
+.rearTag[data-edge=right] svg{order:1}
+.rearTag:is([data-edge=left],[data-edge=right]){box-shadow:0 3px 9px #0006}
+.rearTag[data-edge=left]{border-left:3px solid var(--accent)}
+.rearTag[data-edge=right]{border-right:3px solid var(--accent)}
+.rearTag.closing{background:linear-gradient(110deg,#8f2425fa,#16213efa);color:white}
+body[data-game=hooligan]:not(.riding) #hud:has(#rear:not([hidden])) #street{display:none}
+#hud #heatPanel{--hot:#ffb648;--glint:var(--hot);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.4em .28em;margin:.45em -.18em 0;padding:.12em .18em .18em;border-radius:3px}
+body:not([data-game=hooligan]) #hud #heatPanel{display:none}
+#hud #heatPanel[data-band="2"],#hud #heatPanel[data-band="3"]{--hot:#ff6654}
+#hud #heatPanel[data-trend=down]{--glint:#61f5d4}
+#hud #wanted{font-size:1em}
+#hud.chased #heatPanel{display:grid}
+#nextAction kbd{display:inline-block;padding:.04em .34em;font:inherit;line-height:1.07;border:none;color:#101823;text-shadow:none;background:var(--acid);border-radius:3px;box-shadow:0 2px #90a332}
+#hud #heatPanel[data-trend=down]+#heatHint{color:#82f3da}
+#heatValue{font:italic 1.44em/1 Race;color:var(--glint);text-align:right;letter-spacing:.025em}
+#heatChange{color:var(--glint);font-size:.82em;text-align:right}
+#hud #bars{grid-column:1/-1;height:.55em;position:relative;mask-image:repeating-linear-gradient(90deg,black 0 8.9%,transparent 8.9% 10%);background:#a2bdd83d}
+#hud #bars i{position:absolute;left:0;top:0;background:var(--glint);width:0;transition:width .14s linear,background-color .32s;z-index:1}
+#hud #bars .afterHeat{background:var(--hot);opacity:.77;z-index:0;transition:width .6s ease-out}
+body[data-game=hooligan] #hud #contract{top:calc(var(--gap) + 6.9em)}
+body[data-game=hooligan] #hud:has(#heatHint:not([hidden])) #contract{top:calc(var(--gap) + 8.25em)}
+#hud #heatHint{font-size:.74em;letter-spacing:-.02em}
+#heatPanel[data-band="2"]+#heatHint{color:#ffac93}
+#hud #goalTask{padding:.56em .95em .63em;border-radius:6px;letter-spacing:.055em;background:#071422ed;line-height:1.15}
+#hud #goalTask #nextAction{display:block;letter-spacing:.04em;color:white;font:1.18em/1.15 Cond}
+#hud #goalTask #meetProgress{letter-spacing:.068em;display:block;font-size:.96em;color:var(--acid);margin-top:.32em}
+#hud #goalTask.inRange{box-shadow:inset 0 -2px var(--acid)}
+#hud #risk[data-cut] #riskAction{color:#ffe293;font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+ .rearTag{animation:rearEnter .2s ease-out}
+ .rearTag.unit.closing svg{animation:rearClose .75s ease-in-out infinite alternate}
+ #heatPanel[data-trend=up] #heatChange{animation:heatFlow .68s infinite}
+ #heatPanel[data-trend=down] #heatChange{animation:heatFlow .82s reverse infinite}
+ #heatPanel[data-band="2"] #bars i:first-child{animation:heatWarn .61s alternate infinite}
+}
+@keyframes rearEnter{from{opacity:0}}
+@keyframes rearClose{to{color:#ff8f78;scale:1.19}}
+@keyframes heatFlow{0%{translate:0 4px;opacity:.4}50%{opacity:1}100%{translate:0 -4px;opacity:.35}}
+@keyframes heatWarn{to{filter:brightness(1.48)}}
+@media(max-width:700px){
+ .rearTag{width:65px;left:-32px;gap:3px;flex-wrap:wrap;padding:4px 1px}
+ .rearTag b{font-size:14px}.rearTag svg{width:14px;height:14px}.rearTag small{width:100%;font-size:12px}
+ body[data-game=hooligan] #hud #goal,body[data-game=hooligan] #hud #risk{top:calc(var(--gap) + 105px)}
+ body[data-game=hooligan] #hud:not(.chased) #radio{top:calc(var(--gap) + 211px)}
+ body[data-game=hooligan] #hud.chased #radio{top:calc(var(--gap) + 223px)}
+}
+@media(prefers-reduced-motion:reduce){#hud #bars i{transition:none}}
+
+/* Each slash corresponds to a physical patrol. Pending units pulse. */
+#policeLevel,#tiers{display:flex;align-items:center}
+#policeLevel{gap:.55em}
+#tiers{gap:3px;transform:skew(-16deg)}
+#tiers i{width:.46em;height:1.04em;background:#ffffff35;border-radius:1px}
+#tiers .live{background:var(--hot);box-shadow:0 0 .5em #ff654633}
+#tiers .called{background:#fff1bb}
+#hud #heatPanel.tracking{--hot:#ff8058}
+#hud #heatPanel:is([data-band="4"],[data-band="5"]){--hot:#ff5f54}
+#hud #heatPanel.searching{--hot:#74e6ff}
+#hud #heatPanel.tracking #wanted{color:var(--hot)}
+#hud #heatPanel #bars{mask-image:repeating-linear-gradient(90deg,black 0 4.1%,transparent 4.1% 5%)}
+#hud #risk[data-phase=approach]{--signal:#ffbd56}
+@media(prefers-reduced-motion:no-preference){
+ #tiers .called{animation:responding .56s infinite alternate}
+ #tiers .live{animation:patrolIn .37s ease-out}
+}
+@keyframes responding{from{opacity:.25}to{opacity:1}}
+@keyframes patrolIn{0%{scale:1.4 1.75;background:white}to{scale:1}}

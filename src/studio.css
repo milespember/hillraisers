@@ -1,0 +1,74 @@
+#studio,#boot{background:radial-gradient(ellipse at 50% 49%,#17232a 0%,#0b1217 39%,#03070a 86%)}
+#studio{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;z-index:9;--margin:clamp(22px,4.4vw,90px)}
+#studio::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 4px,#abcaff08 4px 5px);mask-image:radial-gradient(ellipse,#000,transparent 75%);pointer-events:none}
+/* Start screen and the shared title over the aerial shot */
+#studio:not(.splash) #cover{display:none}
+#cover,#cover img,#cover::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cover img{object-fit:cover;object-position:60% 27%;transform-origin:74% 28%}
+#cover::after{content:"";background:linear-gradient(95deg,#0015289e,transparent 57%),linear-gradient(0deg,#030e19b3,transparent 32%)}
+#cover .brand{z-index:1;text-shadow:0 2px 5px #00101e}
+#titleStage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#studio.splash #titleStage{left:4.2%;width:min(43vw,91vh);top:2%}
+#gameTitle{width:100%;text-align:center;filter:drop-shadow(0 8px 12px #000c1fa8)}
+/* Hide the pieces until the module has set their initial positions. */
+#studio.splash :is(#markHill,#markRaisers,#markSF,#markBridge,#markDash,#titleCopy){opacity:0}
+#gameMark{display:block;width:100%;height:auto;overflow:visible;stroke:none;fill:initial}
+#gameMark :is(#markHill,#markRaisers,#markSF,#markBridge,#markDash){transform-box:fill-box;transform-origin:center}
+#gameMark #markBridge{transform-origin:bottom}
+#gameMark #markDash{transform-origin:left}
+#titleCopy{margin-top:3%;color:#fff9e9;font:clamp(16px,min(1.68vw,3.6vh),50px)/1.08 Cond;text-transform:uppercase;letter-spacing:.21em;text-indent:.21em;text-shadow:0 2px 6px #02152a,0 1px 16px #00101d;white-space:nowrap}
+#startGame{position:relative;pointer-events:auto;overflow:hidden;transform:skewX(-12deg);background:var(--acid);font:clamp(23px,min(2.54vw,5.3vh),64px)/1 Race;text-transform:uppercase;letter-spacing:.025em;color:var(--ink);border-radius:3px;padding:.55em .86em;gap:.95em;margin-top:10%;box-shadow:0 .115em #81a91d,0 .3em 1.4em #0008;transition:background .15s,box-shadow .18s,scale .18s}
+#startGame span{display:flex;align-items:center;gap:.43em;transform:skewX(7deg)}
+#startGame svg{width:.62em;height:.62em;fill:currentColor}
+#startGame kbd{font:.56em/1 Cond;letter-spacing:.08em;color:inherit;background:#ffffff28;border:1px solid #0615278c;padding:.25em .5em;transform:skewX(12deg);box-shadow:0 2px #06152773}
+#startGame::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9,transparent 63%);transform:translateX(-100%);pointer-events:none}
+#startGame:is(:hover,:focus-visible){background:#fff9e9;box-shadow:0 .115em #a4b8b9,0 .3em 2em #c0ff2638;scale:1.045}
+#startGame:active{scale:.96}
+#studio.flight #titleStage{background:radial-gradient(ellipse,#061725a8 3%,#05142b52 43%,transparent 74%)}
+#studio.flight #gameTitle{width:min(64vw,100vh)}
+#studio.flight #titleCopy{font-size:clamp(16px,min(2.36vw,3.9vh),68px)}
+@media(min-aspect-ratio:5/2){#cover img{object-position:60% 17%}}
+@media(max-aspect-ratio:6/5){
+ #studio.splash #titleStage{width:54vw;left:2%}
+ #cover img{object-position:71% 50%}
+}
+@media(max-aspect-ratio:9/10){
+ #studio.splash #titleStage{width:100%;left:0;top:38%}
+ #gameTitle,#studio.flight #gameTitle{width:min(91vw,68vh)}
+ #titleCopy{font-size:clamp(13px,3.7vw,3vh)}
+ #startGame{margin-top:min(9vw,5vh);font-size:clamp(22px,6.4vw,4vh)}
+ #cover img{height:79%;object-position:81% 0}
+ #cover{background:#001528}
+ #cover::after{background:linear-gradient(0deg,#001528 22%,transparent 54%),linear-gradient(180deg,#00142990,transparent 20%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #cover img{animation:coverRoll 13s ease-in-out infinite alternate}
+ #startGame::after{animation:keySweep 3.7s .9s ease-in-out infinite}
+ #startGame span svg{animation:keyNudge 1.8s 1.4s ease-in-out infinite}
+}
+@keyframes coverRoll{to{transform:scale(1.048)}}
+@keyframes keySweep{32%,100%{transform:translateX(100%)}}
+@keyframes keyNudge{0%,20%,40%{translate:0}10%,30%{translate:24%}}
+#mpPresents{position:absolute;top:calc(50% + min(16.8vw,18.5vh));font:clamp(14px,min(1.62vw,2.3vh),42px)/1 Cond;color:#ffac6c;text-transform:uppercase;letter-spacing:.52em;text-indent:.52em}
+#identFilm,.mpBloom{position:absolute;inset:0;display:grid;place-items:center}
+#identFilm{background:#04070a}
+.mpBloom{background:radial-gradient(ellipse 34% 40% at 62% 45%,#fe530d46,transparent),radial-gradient(ellipse 40% 43% at 39% 46%,#769db957,transparent)}
+#mpArt{position:relative;width:min(100vw,111vh);height:auto;overflow:visible}
+#mpFlash{position:absolute;top:47%;height:1px;width:100%;background:linear-gradient(90deg,transparent 8%,#ff782a,#fffbea,#ff863f,transparent 92%);box-shadow:0 0 12px 3px #f75a1d85}
+/* Keep the scale visible for riders who jump straight to a mode. */
+#titleScale{display:none}
+#studio.splash #titleScale{
+ position:absolute;bottom:104%;left:8.8%;display:flex;align-items:center;gap:.86em;
+ color:var(--paper);text-transform:uppercase;letter-spacing:.17em;
+ font:clamp(14px,min(1.34vw,2.65vh),32px)/1 Cond;text-shadow:0 1px 6px #031221
+}
+#titleScale b{background:var(--acid);color:var(--ink);text-shadow:none;letter-spacing:.1em;font-weight:normal;
+ padding:.29em .56em .22em;transform:skew(-9deg);box-shadow:0 2px 6px #00172a66}
+@media(prefers-reduced-motion:no-preference){
+ #studio.splash #titleScale{animation:scaleReveal .42s .68s var(--quick) backwards}
+ @keyframes scaleReveal{from{opacity:0;translate:-22px 0}}
+}
+@media(min-aspect-ratio:2/1){
+ #studio.splash #titleStage{width:84vh;top:6%}
+ #cover .brand{font-size:clamp(17px,3vh,30px);top:4%}
+}

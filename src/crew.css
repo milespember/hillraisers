@@ -1,0 +1,173 @@
+/* Fixed shortcut, regardless of which rider has the radio. */
+body:not([data-game=hooligan]) #crewKey{display:none}
+#hud #crewKey{
+ top:var(--gap);right:calc(var(--gap) + 104px);height:42px;width:96px;
+ background:var(--smoke);color:#f4fafc;border:1px solid #f9feff40;
+ border-radius:6px;letter-spacing:.06em;font:17px Cond;gap:9px
+}
+#hud #crewKey:hover,#crewBar:hover{background:#244051}
+#crewPad kbd,#gasKey{
+ display:inline-grid;place-items:center;vertical-align:middle;
+ min-width:1.58em;height:1.65em;border-radius:4px;padding:0 .28em;
+ font:16px Cond;color:#fff;background:#ffffff19;border:1px solid #ffffff47;text-shadow:none
+}
+#crewKey svg{width:23px;height:23px;color:var(--voice,#d3e3ed);transition:color .15s}
+#crewKey .mic{stroke-width:1.2;opacity:0}
+#crewKey.connected .mic{opacity:1}
+#linkLabel{font-weight:400;color:var(--voice,white)}
+@media(prefers-reduced-motion:no-preference){
+ #crewKey.connected .mic{transform-origin:12px 15px;animation:signal .29s ease-in-out infinite alternate}
+}
+body[data-game=hooligan] #hud .deck{left:auto;right:calc(var(--gap) + 209px);top:var(--gap)}
+#hud #radio{
+ --voice:#71efdd;top:calc(var(--gap) + 52px);width:min(19em,29vw);padding:0;
+ background:none;box-shadow:none
+}
+#comms{
+ background:linear-gradient(120deg,#112434f7,#071321ec);box-shadow:0 4px 18px #0002;
+ border-radius:7px;padding:.78em .94em;animation:radio-in .22s ease-out
+}
+@keyframes radio-in{from{opacity:0;translate:0 -5px}}
+#comms{border-left:3px solid var(--voice)}
+#comms .speaker{color:var(--voice);font-size:.91em;margin:0 0 .3em;letter-spacing:.06em}
+#comms .speaker small{font-size:.87em;text-transform:uppercase}
+#comms .speaker i{background:repeating-linear-gradient(90deg,var(--voice) 0 2px,transparent 2px 5px);width:2em}
+#words{font:500 .91em/1.36 -apple-system,BlinkMacSystemFont,Arial;color:#f2f6fa;display:block}
+#patrolStreet{color:#b7dbe9;text-transform:uppercase;letter-spacing:.07em;font:1em Cond;margin-top:.32em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crewCaptionChoice{display:flex;align-items:center;gap:10px;margin-top:18px;color:#e8f1fa;cursor:pointer;font:500 14px -apple-system,BlinkMacSystemFont,Arial}
+#crewCaptions{width:18px;height:18px;accent-color:var(--acid);margin:0;cursor:pointer}
+
+/* The native dialog keeps focus inside the actions and leaves the HUD inert. */
+#crewPad{
+ --edge:#bed8e132;width:min(520px,94vw);max-height:90dvh;
+ margin:auto;box-sizing:border-box;padding:clamp(17px,3.1vh,32px);
+ color:#f8f9f6;background:linear-gradient(145deg,#162d40,#091521 68%);
+ border:1px solid var(--edge);border-top:4px solid var(--acid);border-radius:12px;
+ box-shadow:0 30px 90px #0007;overscroll-behavior:contain;scrollbar-width:thin;
+ font:17px Cond
+}
+#crewPad[open]{animation:radio-in .18s ease-out}
+#crewPad::backdrop{background:#04101ba6;backdrop-filter:blur(5px)}
+.crewHeading,#members>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.crewHeading small{font:14px Cond;text-transform:uppercase;letter-spacing:.14em;color:var(--acid)}
+#crewTitle{font-size:clamp(29px,5.5vh,46px);line-height:1;margin:.12em 0 0 .04em;color:white;letter-spacing:-.02em}
+#crewBar{font:15px Cond;gap:7px;padding:7px;color:#cedce7}
+#crewNote,#calls small,#members span,#transcript{font:500 14px/1.36 -apple-system,BlinkMacSystemFont,Arial;color:#c4d5df}
+#crewNote{display:flex;align-items:center;gap:9px;color:#e2edf4;background:#ffffff08;border-radius:6px;padding:10px 12px;margin:15px 0;--led:#66efd3}
+#crewNote.onCall{--led:#82dfff}
+#crewNote i{background:var(--led);border-radius:100%;width:7px;height:7px;flex:none;box-shadow:0 0 8px color-mix(in srgb,var(--led) 50%,transparent)}
+#crewNote b{color:var(--led);font:16px Cond;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+#channelDetail{margin-left:auto;text-align:right}
+#crewNote~#calls button[hidden]{display:none}
+#calls{display:grid;gap:7px}
+#calls button{
+ justify-content:flex-start;text-align:left;gap:15px;min-height:64px;padding:11px 14px;
+ border-radius:7px;background:#a1cbe110;border:1px solid var(--edge);letter-spacing:0
+}
+#calls button:not(:disabled):is(:hover,:focus-visible,.suggested){background:#d7ff3212;border-color:var(--acid);color:var(--acid)}
+#calls button:disabled{opacity:.53;cursor:default}
+#calls kbd{font-size:20px;flex:none;color:var(--acid)}
+#calls b{font:italic 20px/1.1 Race;letter-spacing:.03em}
+#calls small{display:block;text-transform:none;margin-top:3px}
+#crewDetails{margin-top:16px;border-top:1px solid var(--edge);padding-top:15px}
+#crewDetails summary{color:#cddce8;text-transform:uppercase;font-size:15px;letter-spacing:.07em;cursor:pointer}
+#crewDetails summary:hover{color:white}
+#members{margin:12px 0}
+#members>div{border-bottom:1px solid var(--edge);padding:6px 0}
+#members b{min-width:4.6em;font:italic 17px Race;text-transform:uppercase}
+#members span{flex:1}
+#members small{color:#cfdae5}
+#crewRecord{font:15px Cond;white-space:pre-wrap;text-transform:uppercase;color:#c2d7e5;letter-spacing:.06em}
+#transcript p{margin:11px 0 0}
+#transcript small{display:block;color:#9fb7ce;font-size:.9em;margin-top:.26em}
+.driveKeys{white-space:nowrap;display:inline-block}
+#comms kbd,#transcript kbd{
+ display:inline-block;vertical-align:.04em;text-align:center;min-width:1.28em;padding:.04em .22em;
+ font:700 .92em/1.12 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;
+ border:0;border-bottom:2px solid #8babbc;border-radius:.24em;background:#eef7ff;
+ color:#061627;text-shadow:none;white-space:nowrap;height:auto
+}
+#airDetail kbd{font-size:.78em}
+#hud #airDetail:not([hidden]){padding-top:.38em;border-top:1px solid #b5d7f22e}
+#transcript b{font:italic 16px Race;text-transform:uppercase;margin-right:6px}
+@media(max-width:1530px){
+ body[data-game=hooligan] #hud .deck :is(.eq,.song){display:none}
+ body[data-game=hooligan] #hud .deck{padding:0 4px}
+}
+@media(max-width:1070px){
+ body[data-game=hooligan] #hud .deck{display:none}
+ #hud #radio{width:min(29vw,290px);font-size:14px}
+}
+@media(max-width:800px){
+ #hud #radio{width:min(29vw,250px);font-size:13px}
+ #hud #crewKey{right:calc(var(--gap) + 52px);width:85px}
+ body[data-game=hooligan] #camBtn{display:none}
+}
+@media(max-height:550px){
+ #crewPad{padding:15px 20px}
+ #crewTitle{font-size:29px}
+ #crewCaptionChoice{margin-top:10px}
+ #crewNote{margin:8px 0}
+ #calls button{min-height:46px;padding:6px 9px}
+ #calls b{font-size:17px}
+ #calls small{font-size:12px}
+ #crewDetails{margin-top:10px;padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #crewPad[open],#comms,#comms .speaker i{animation:none}
+}
+
+/* Helmet intercom and police receiver */
+#crewKey span{display:flex;flex-direction:column;align-items:stretch;gap:3px;line-height:1}
+#packDots{display:flex;gap:3px;justify-content:center}
+#packDots i{width:8px;height:3px;border-radius:1px;background:currentColor;transition:opacity .36s,transform .22s}
+#packDots .far{opacity:.18}
+#packDots .speaking{box-shadow:0 0 6px currentColor;transform:scaleY(2)}
+#crewKey.scattered{animation:call-back 1.2s ease-in-out 3}
+@keyframes call-back{50%{box-shadow:inset 0 0 0 2px #ffb05c,0 0 8px #fe815933}}
+#hud #comms{
+ position:relative;isolation:isolate;overflow:hidden;padding:.69em .9em .76em;
+ background:linear-gradient(104deg,color-mix(in srgb,var(--voice) 13%,#0a1625) 0%,#061421f2 77%);
+ box-shadow:0 4px 14px #02091832,inset 0 1px #ffffff21;
+ border-radius:5px 9px 9px 5px;transition:opacity .17s,translate .17s
+}
+#hud #comms.leaving{opacity:0;translate:6px}
+#hud #comms .speaker{display:flex;align-items:center;gap:.48em;margin-bottom:.46em}
+#airNumber{display:grid;place-items:center;background:var(--voice);color:#061523;font:italic 1.11em/1 Race;border-radius:4px;height:1.56em;min-width:1.86em;letter-spacing:.04em}
+#hud #comms .speaker b{font:italic 1.39em/1 Race;letter-spacing:.035em}
+#hud #airBand{color:#c2d7e4;font:1em/1 Cond;letter-spacing:.09em}
+#hud #words{font:550 .98em/1.3 -apple-system,BlinkMacSystemFont,Arial;color:white;display:block;text-wrap:pretty}
+#airDetail{display:block;color:var(--voice);margin-top:.43em;font:1em/1.11 Cond;letter-spacing:.046em;text-transform:uppercase}
+#airTime{position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--voice);transform-origin:left;opacity:.91}
+#hud .levels{height:1.46em;margin-left:auto;display:flex;align-items:center;gap:2px}
+#hud #comms .levels i{clip-path:none;width:2px;height:96%;background:var(--voice);margin:0;transform:scaleY(.13);animation:none;border-radius:1px}
+#hud #comms.transmitting .levels i{animation:signal .32s ease-in-out infinite alternate}
+#hud #comms .levels i:nth-child(2n){animation-delay:-.37s;animation-duration:.29s;height:76%}
+#hud #comms .levels i:nth-child(3n){animation-delay:-.23s;animation-duration:.19s}
+#hud #comms .levels i:is(:first-child,:last-child){height:48%;animation-delay:-.13s}
+@keyframes signal{0%{transform:scaleY(.21)}48%{transform:scaleY(1)}100%{transform:scaleY(.42)}}
+@keyframes podium{0%{transform:scale(.93)}45%{transform:scale(1.035);box-shadow:0 0 16px #dfff366b}}
+#calls button{transition:background .14s,border-color .14s}
+#crewPad[open] #calls button{animation:radio-in .2s ease-out backwards}
+#calls button:nth-child(2){animation-delay:.025s!important}
+#calls button:nth-child(3){animation-delay:.05s!important}
+#calls button:nth-child(4){animation-delay:.075s!important}
+@media(max-width:930px){#hud #comms.policeRadio .levels{display:none}}
+@media(max-width:780px){#hud #comms .speaker{gap:.33em}#hud #comms .levels{display:none}#hud #comms.policeRadio #airNumber{display:none}}
+@media(max-width:680px){
+ body[data-game=hooligan] #hud.chased #radio{top:calc(var(--gap) + 190px)}
+ body[data-game=hooligan] #hud #goal{left:50%}
+ body[data-game=hooligan] #hud #goal #meters{margin-left:auto}
+ #hud #radio #comms{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #hud #comms,#crewKey #packDots i,#hud #crewKey,#hud #comms.transmitting .levels i,#crewPad[open] #calls button{transition:none;animation:none}
+ #hud #comms.transmitting .levels i{transform:scaleY(.8)}
+ #hud #comms.leaving{translate:none}
+}
+
+/* Keep the result visible if the winning lift starts a pursuit. */
+@media(max-width:700px),(max-height:530px){
+}
+
+:is(#words,#airDetail,#transcript) kbd[data-arrow]::before{content:attr(data-arrow);margin-right:.18em}

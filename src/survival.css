@@ -1,0 +1,85 @@
+#hud #contract{top:calc(var(--gap) + 5.15em);left:var(--gap);width:14.25em;display:grid;gap:.4em}
+#job,#ribbon,#goalTask{background:var(--smoke);border-radius:5px;padding:.68em .88em}
+#job{border-left:3px solid #c99dff}
+#job small,#ribbon,#goalTask{letter-spacing:.07em;font-size:.79em;text-transform:uppercase}
+#job small{color:#d5b4ff;display:flex;justify-content:space-between}
+#job strong{font:italic 1.18em Race;display:block;text-transform:uppercase;margin:.18em 0}
+#job p{font:500 .79em/1.4 -apple-system,Arial;color:#e8edf6;margin:0 0 .6em}
+#jobTrack{height:4px;background:#ffffff33}
+#jobTrack i{display:block;background:#c99dff;height:100%}
+#ribbon{color:#deff32;width:max-content;font-size:.92em}
+#goalTask{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;color:#fffef5;text-align:center}
+#goalTask b{color:var(--acid);font-weight:400}
+#hud #wanted{letter-spacing:.065em}
+#hud #points,#hud #alarm{max-width:50vw;overflow:hidden;text-overflow:ellipsis;font-size:min(3vw,2em)}
+#hud #bars{min-width:3em}
+#hud .cluster{width:14.25em}
+#hud #rep{white-space:nowrap;font-size:.96em}
+#hud #timer{font-size:1.85em}
+#hud #goal{padding:.53em .86em}
+#hud #goal strong{font-size:1.14em;max-width:18vw;display:block}
+#hud #goal small{letter-spacing:.11em}
+#hud #alarm{color:#fff;white-space:normal;text-align:center;width:max-content}
+#hud #goalTask{font-size:.77em}
+@media(max-width:1090px){#hud #contract{top:calc(var(--gap) + 128px)}}
+@media(max-height:610px){#hud #job strong{display:none}#hud #job p{margin-top:.36em}#hud #points{top:27%}#hud #alarm{top:39%}}
+#over{width:min(94vw,960px);max-height:94vh;position:relative;padding:clamp(18px,3.8vh,36px);border:1px solid #4a6073;border-top:4px solid var(--acid);background:linear-gradient(135deg,#142739,#081625 65%)}
+#over.caught{border-top-color:#ff6448}
+#over .finishHead,#over .finishActions,#over .metricTop,#over .tripInfo,#over .tripKey{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#over .finishHead{margin-bottom:22px;align-items:flex-end}
+#over h2{font-size:clamp(45px,min(7.5vw,9vh),82px);color:#fdfdf3;margin:8px 0 0;line-height:.88}
+#over.caught h2{color:#ff6448}
+#over .eyebrow{color:#d1e0ed;letter-spacing:.18em}
+#over .finishHead>div:last-child{text-align:right}
+#over #tripLength{display:block;color:white;font:italic 34px Race;text-transform:uppercase}
+#over span,#over small,#over #tripEnd{font-size:14px;letter-spacing:.075em;color:#afc2d3;text-transform:uppercase}
+#over .summary{display:grid;grid-template-columns:1.22fr 1fr;gap:26px}
+#over .routeBox,#over .stats{display:flex;flex-direction:column;min-width:0}
+#over .tripInfo,#over .metricTop{height:32px;border-top:1px solid #bdcfdf38}
+#over .tripInfo b,#over .metricTop b,#over .tripInfo span{font:15px Cond;color:white;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#over .tripInfo i,#over #marksTotal{color:var(--acid)}
+#over .mapFrame{position:relative;flex:1;min-height:230px;overflow:hidden;border:1px solid #40546a;border-radius:4px}
+#rideMap{position:absolute;width:100%;height:100%;inset:0}
+#over .tripKey{gap:12px;justify-content:flex-start;padding-top:12px}
+#over .tripKey span{display:flex;align-items:center;gap:6px;font-size:12px;color:#d9e3e9}
+#over .tripKey i{background:var(--acid);height:3px;width:14px}
+#over .tripKey span:nth-child(2) i{background:#ff684d}
+#over .tripKey span:nth-child(3) i{background:#73ecff}
+#over .tripKey span:nth-child(4) i{background:#cba4ff;width:7px;height:7px;border-radius:50%}
+#figures{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;flex:1}
+#figures>div{display:flex;flex-direction:column;justify-content:center;border-top:1px solid #becee12b;padding:clamp(6px,1.12vh,12px) 0}
+#figures b{font:italic clamp(24px,min(3.3vw,3.6vh),37px)/1.15 Race;margin:.05em 0 .08em;letter-spacing:.02em}
+#over #figures small{color:#e2ebf3;font-size:13px}
+#over #figures span{font-size:12px}
+#over .pb{color:var(--acid)}
+#recapTags{white-space:pre-wrap;color:#cbb2f5;letter-spacing:.06em;font-size:14px;margin:18px 0 0}
+#over .finishActions{margin-top:18px}
+#over .finishActions button{justify-content:center;border:1px solid #ffffff42;border-radius:3px;font-size:16px;width:auto;flex:1;height:48px}
+#over .finishActions .primary{margin:0;flex:1.45;font-size:21px}
+#over .finishActions button:hover{border-color:#dbfc2b}
+@media(max-width:720px){
+ #over .summary{grid-template-columns:1fr;gap:16px}#over .finishActions{flex-wrap:wrap}#over .finishActions .primary{flex-basis:100%}
+ #over #tripLength{font-size:23px}#over .finishHead{margin-bottom:14px}#over .tripKey{gap:8px}
+ #over .mapFrame{min-height:200px}#over .finishActions button{white-space:nowrap}#over .eyebrow{font-size:11px}
+}
+@media(max-height:700px) and (min-width:721px){
+ #over{padding:16px 24px}#over .finishHead{margin-bottom:10px}#over .finishActions,#recapTags{margin-top:10px}
+ #over #figures>div{padding:4px 0}#over h2{font-size:44px}#over .finishActions button{height:39px}
+}
+
+#timeline{display:flex;gap:10px;align-items:center;margin-top:8px}
+#over #tracePlay{height:28px;width:31px;flex:none;font:13px Arial;background:#ffffff14;color:var(--acid);padding:0;justify-content:center;border-radius:4px;border:1px solid #ffffff36}
+#over #tracePlay:hover{background:#ffffff32}
+#seekRide{min-width:50px;flex:1;accent-color:var(--acid);cursor:pointer}
+#over #rideTime{color:white;font-size:15px;font-variant-numeric:tabular-nums}
+#traceDot{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border:3px solid white;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px #08142399,0 0 13px currentColor}
+#traceLabel{position:absolute;top:8px;left:8px;background:#061424e8;letter-spacing:.08em;padding:5px 9px;font:13px Cond;text-transform:uppercase}
+#over .tripKey{padding-top:7px}
+@media(max-height:700px) and (min-width:721px){#over .mapFrame{min-height:174px}}
+
+#hud #job p{font-size:.76em}
+#hud #job small{font-size:.78em}
+@media(max-width:950px){
+ #hud #goal{left:calc(50% + 48px)}
+ #hud #goalTask{max-width:280px;white-space:normal;width:max-content}
+}

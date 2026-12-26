@@ -1,0 +1,52 @@
+/* Keep the horizon clear. The arc is side-to-side, the strip is pitch. */
+#balanceMeter{
+ --signal:#deedff;
+ top:max(12%,98px);left:50%;transform:translateX(-50%);
+ width:17.4em;color:white;font-size:clamp(13px,1.78vh,19px);
+ text-transform:uppercase;pointer-events:none;text-align:center;
+ filter:drop-shadow(0 3px 5px #03091666)
+}
+#balanceMeter:not([hidden])~#points{display:none}
+#balanceMeter[data-zone=sweet]{--signal:#dafe2e}
+#balanceMeter[data-zone=high]{--signal:#ffbc58}
+#balanceMeter[data-zone=danger]{--signal:#ff725b}
+.leanDial{position:relative;margin-bottom:-.18em}
+.leanDial svg{display:block;width:100%;height:auto;stroke:none;stroke-linecap:butt;overflow:visible}
+.leanText{position:absolute;bottom:.36em;left:50%;transform:translateX(-50%);font:italic 1.21em/1 Race;white-space:nowrap}
+#liftTimer{display:block;margin-top:.08em;font-size:1.23em}
+.pitchDeck{position:relative;background:#081627f5;border-radius:.35em;padding:.54em .84em .78em;
+ box-shadow:inset 0 0 0 1px #ffffff24}
+.liftReadout{display:flex;align-items:center;gap:.56em;line-height:1.1;white-space:nowrap}
+#liftStatus{font:italic 1.13em/1 Race}
+#liftAngle{margin-left:auto;font:1.06em/1 Cond;color:var(--signal);min-width:1.25em}
+.liftTrack{
+ margin-top:.54em;height:.46em;position:relative;border-radius:2px;
+ background:linear-gradient(to right,#557084 0 var(--low),#dafe2e var(--low) var(--high),
+ #ffa63c var(--high) var(--warn),#f34a37 var(--warn) 100%);
+}
+.liftTrack:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 9px,#0c192a59 9px 11px)}
+.liftTrack i{position:absolute;left:var(--lift);top:50%;transform:translate(-50%,-50%);width:.32em;height:1.06em;border-radius:2px;background:#fff;box-shadow:0 0 0 2px #081320}
+#trickPop{width:max-content;margin:.27em auto 0;background:#dafe2e;border-radius:.24em;color:#0a1b2a;
+ font:italic 1.07em/1.15 Race;letter-spacing:.045em;white-space:pre;padding:.29em .74em}
+body[data-game=hooligan] #hud:has(#balanceMeter:not([hidden])) #goalTask:not(.inRange){display:none}
+body[data-game=hooligan] #hud:not(.chased):has(#goalTask.inRange:not([hidden])) #balanceMeter{top:max(19%,154px)}
+#hud.chased #balanceMeter{top:max(17%,139px)}
+#hud:has(#balanceMeter:not([hidden])) #alarm{top:46%}
+@media(max-height:690px){#hud #balanceMeter{font-size:11.5px;top:112px}}
+@media(max-width:920px),(max-height:600px){
+ #hud #balanceMeter{font-size:11.5px;top:80px}
+ body[data-game=hooligan] #hud:not(.chased):has(#balanceMeter:not([hidden])) #goalTask.inRange{display:none}
+ body[data-game=hooligan] #hud:not(.chased):has(#goalTask.inRange:not([hidden])) #balanceMeter{top:80px}
+ #hud.chased #balanceMeter{top:113px}
+}
+@media(max-width:700px){
+ body[data-game=hooligan] #hud:has(#balanceMeter:not([hidden])) #balanceMeter{left:12px;transform:none;top:172px}
+ body[data-game=hooligan] #hud:has(#balanceMeter:not([hidden])) #radio{width:min(46vw,232px);top:173px}
+ body[data-game=hooligan] #hud.chased:has(#balanceMeter:not([hidden])) :is(#balanceMeter,#radio){top:222px}
+}
+@media(max-width:460px){
+ body[data-game=hooligan] #hud:has(#balanceMeter:not([hidden])) #balanceMeter{font-size:min(10.5px,2.65vw)}
+}
+@media(max-height:520px) and (min-width:701px){
+ #hud #balanceMeter{font-size:10.5px;top:68px}
+}

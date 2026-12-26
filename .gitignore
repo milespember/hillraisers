@@ -1,0 +1,9 @@
+# Build output and installed packages
+node_modules/
+dist/
+dist */
+*.log
+.DS_Store
+# Local test captures
+/shots/
+__pycache__/

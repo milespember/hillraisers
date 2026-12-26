@@ -1,0 +1,897 @@
+[
+ {
+  "12": [
+   0.08,
+   2.8655782,
+   "Rider! Pop it up! I'll match you!"
+  ],
+  "13": [
+   3.0355556,
+   2.8297506,
+   "Oh you nasty with it!"
+  ],
+  "14": [
+   5.9552834,
+   2.6424036,
+   "You gonna ride the whole city on one?"
+  ],
+  "15": [
+   8.6876644,
+   2.2646259,
+   "Woo! Stuck it like glue!"
+  ],
+  "16": [
+   11.0422676,
+   2.5135147,
+   "Yo save some tire for the ride home!"
+  ],
+  "17": [
+   13.6457596,
+   1.4501587,
+   "Cops! Let's move!"
+  ],
+  "18": [
+   15.1858957,
+   2.5451247,
+   "Rider slow down a little! We can't keep up!"
+  ],
+  "19": [
+   17.8209977,
+   1.9986848,
+   "There you are! I missed that ugly helmet."
+  ],
+  "20": [
+   19.9096599,
+   1.8601814,
+   "Tighten up! Let's ride!"
+  ],
+  "21": [
+   21.8598186,
+   1.9873016,
+   "Bet you can't hold it longer than me."
+  ],
+  "22": [
+   23.9370975,
+   2.0425397,
+   "Man my heart's still going!"
+  ],
+  "23": [
+   26.0696145,
+   2.7917007,
+   "Frame that one Rider! It's going on the wall!"
+  ],
+  "24": [
+   28.9512925,
+   2.3985488,
+   "Hold Space to lift the front wheel!"
+  ],
+  "25": [
+   31.4398186,
+   3.2372336,
+   "Too low? Tap Space. Too high? Tap X."
+  ],
+  "26": [
+   34.7670295,
+   2.5185488,
+   "Hold Space to start. Longest wheelie wins!"
+  ],
+  "27": [
+   37.3755556,
+   3.46,
+   "Hold Shift and D for a donut! Keep it in the ring!"
+  ],
+  "28": [
+   40.9255329,
+   3.14,
+   "Get two of us in that ring. Hold it for two seconds!"
+  ],
+  "30": [
+   44.1555102,
+   1.7223129,
+   "Follow that green line to the ring!"
+  ],
+  "31": [
+   45.9678005,
+   1.6676644,
+   "Let's roll!"
+  ],
+  "32": [
+   47.7254422,
+   1.9786848,
+   "That's one down! Let's hit the next one!"
+  ],
+  "33": [
+   49.7941043,
+   2.1519728,
+   "He's cutting you off! Go wide!"
+  ],
+  "34": [
+   52.0360544,
+   3.26,
+   "Space bar! Pop it up! Tap A and D to stay centered."
+  ],
+  "35": [
+   55.3860317,
+   3.4,
+   "Needle goes right? Tap A. Goes left? Tap D!"
+  ],
+  "36": [
+   58.8760091,
+   3.6424943,
+   "Try a slalom! Lean left then right then center!"
+  ],
+  "37": [
+   62.6084807,
+   3.3423129,
+   "How'd you save that? I thought you were done!"
+  ],
+  "38": [
+   66.040771,
+   2.4507937,
+   "Both sides! That was filthy!"
+  ],
+  "39": [
+   68.581542,
+   1.326576,
+   "Keep the needle in the middle!"
+  ],
+  "40": [
+   69.9980952,
+   3.3104762,
+   "You want the crown? Longest wheelie wins. Let's go!"
+  ],
+  "41": [
+   73.3985488,
+   2.140907,
+   "Easy! Just tap the lit arrow."
+  ],
+  "50": [
+   75.6294331,
+   3.0513832,
+   "Sell the front tire! That covers rent!"
+  ],
+  "51": [
+   78.7707937,
+   2.2652608,
+   "You need a boarding pass for that one!"
+  ],
+  "52": [
+   81.1260317,
+   2.8764172,
+   "Do that again. I filmed my thumb."
+  ],
+  "53": [
+   84.0924263,
+   2.6792744,
+   "Saw my whole life. Mostly parking tickets."
+  ],
+  "54": [
+   86.861678,
+   2.3634467,
+   "Look at us! We should be in the Olympics!"
+  ],
+  "55": [
+   89.315102,
+   2.2459864,
+   "You just took a year off that tire!"
+  ],
+  "56": [
+   91.6510658,
+   3.3085261,
+   "You saved it! I already had the tow truck on speed dial!"
+  ],
+  "57": [
+   95.0495692,
+   3.2737868,
+   "That was filthy! I gotta call my mechanic."
+  ],
+  "58": [
+   98.4133333,
+   2.5411338,
+   "I won! Somebody tell my dad."
+  ],
+  "59": [
+   101.0444444,
+   2.713288,
+   "Hey! I liked you better as a little dot."
+  ],
+  "60": [
+   103.8477098,
+   1.6629478,
+   "That dent's got your whole face in it!"
+  ],
+  "61": [
+   105.6006349,
+   2.7588662,
+   "You good Rider? That bumper sure isn't!"
+  ],
+  "62": [
+   108.4494785,
+   2.8712925,
+   "Ten points for the dismount. Minus a windshield!"
+  ],
+  "63": [
+   111.4107483,
+   1.8212698,
+   "Yo you tryna get us pulled over?"
+  ],
+  "64": [
+   113.3219955,
+   1.873424,
+   "Keep it up and the cops'll come running!"
+  ],
+  "65": [
+   115.2853968,
+   2.5444444,
+   "Roadblock! Aim for the green flares!"
+  ],
+  "66": [
+   117.9198186,
+   1.802449,
+   "Stay on one wheel through the ring!"
+  ],
+  "68": [
+   119.8122449,
+   2.2497052,
+   "Yo watch it! You're pushing your luck!"
+  ]
+ },
+ {
+  "12": [
+   0.08,
+   2.3732426,
+   "Check your mirrors. We're rolling five deep."
+  ],
+  "13": [
+   2.54322,
+   2.7043084,
+   "Look at that balance! That's my rider!"
+  ],
+  "14": [
+   5.3375057,
+   1.9509751,
+   "How'd you save that?"
+  ],
+  "15": [
+   7.378458,
+   1.5890249,
+   "Heads up! We got cops!"
+  ],
+  "16": [
+   9.0574603,
+   1.7504308,
+   "Heads up! They called for backup!"
+  ],
+  "17": [
+   10.8978685,
+   2.3085714,
+   "I think we shook 'em. Stay low!"
+  ],
+  "18": [
+   13.2964172,
+   2.2393651,
+   "Slow down a sec! You're losing us!"
+  ],
+  "19": [
+   15.6257596,
+   1.8855329,
+   "Five helmets. We're good."
+  ],
+  "20": [
+   17.6012698,
+   2.1087075,
+   "Copy! Everybody close that gap."
+  ],
+  "21": [
+   19.7999546,
+   2.0730159,
+   "Rider! Talk to me. You good?"
+  ],
+  "22": [
+   21.9629478,
+   2.32,
+   "Whoever's got the siren... I hate that song."
+  ],
+  "23": [
+   24.3729252,
+   1.564263,
+   "Eyes up! Bus!"
+  ],
+  "24": [
+   26.0271655,
+   1.5773243,
+   "Left side! Cruiser!"
+  ],
+  "25": [
+   27.6944671,
+   1.7199546,
+   "Right side! Watch it!"
+  ],
+  "26": [
+   29.5043991,
+   1.8838095,
+   "Heads up! Cop out front!"
+  ],
+  "27": [
+   31.4781859,
+   1.459229,
+   "He's right on your tail!"
+  ],
+  "28": [
+   33.0273923,
+   1.8110204,
+   "Punch it! Get outta there!"
+  ],
+  "29": [
+   34.92839,
+   1.7060771,
+   "Take a corner! Shake 'em!"
+  ],
+  "30": [
+   36.7244444,
+   1.9243084,
+   "You're pulling away! Keep it up!"
+  ],
+  "31": [
+   38.7387302,
+   2.6668934,
+   "Stay outta sight! They're still looking!"
+  ],
+  "32": [
+   41.4956009,
+   2.248254,
+   "Easy! Somebody's gonna call this in!"
+  ],
+  "33": [
+   43.8338322,
+   1.4466667,
+   "We're good. Let's roll!"
+  ],
+  "34": [
+   45.3704762,
+   1.7937868,
+   "Hang on! We're catching up!"
+  ],
+  "35": [
+   47.2542404,
+   2.3375964,
+   "We're back! All five baby!"
+  ],
+  "36": [
+   49.6818141,
+   3.3,
+   "Rider follow the green line! Meet us at the ring!"
+  ],
+  "37": [
+   53.0717914,
+   3.52,
+   "Steer with A and D. Tap S to brake before the turn."
+  ],
+  "39": [
+   56.6817687,
+   3.54,
+   "We're taking over! Slow down in the ring. Hold Shift and A to spin!"
+  ],
+  "40": [
+   60.311746,
+   2.2447619,
+   "Hold Space just before the ring!"
+  ],
+  "41": [
+   62.6464853,
+   2.3834921,
+   "Wait up! Hit 1 to call the crew back!"
+  ],
+  "42": [
+   65.1199546,
+   2.7553741,
+   "Hold B to look back. I've got your six."
+  ],
+  "43": [
+   67.9653061,
+   2.3881633,
+   "Watch it! He's cutting across! Pick a gap!"
+  ],
+  "44": [
+   70.4434467,
+   1.7098866,
+   "Watch your left! He's coming up!"
+  ],
+  "45": [
+   72.2433107,
+   2.3819955,
+   "On your right! Don't let him in!"
+  ],
+  "46": [
+   74.7152834,
+   2.5623583,
+   "Keep this up and we'll have cops all over us!"
+  ],
+  "47": [
+   77.367619,
+   4.1483447,
+   "Nice! We got it. Follow the green line to the next one!"
+  ],
+  "48": [
+   81.605941,
+   3.44,
+   "Watch the arc! Tap A or D against the lean."
+  ],
+  "49": [
+   85.1359184,
+   4.7548753,
+   "Slalom! Lean into amber on the left. Then right. Then center."
+  ],
+  "50": [
+   89.980771,
+   1.9962358,
+   "Keep both meters green to score!"
+  ],
+  "51": [
+   92.0669841,
+   3.6800907,
+   "That save was ridiculous! How'd you keep it up?"
+  ],
+  "52": [
+   95.8370522,
+   2.6692971,
+   "Look at you Rider! Locked in like a laser!"
+  ],
+  "53": [
+   98.5963265,
+   2.5405896,
+   "Nice slalom! Tap X to land."
+  ],
+  "60": [
+   101.2268934,
+   2.315737,
+   "Cops! My tags expired in April!"
+  ],
+  "61": [
+   103.6326077,
+   3.0735147,
+   "Backup! Did we rob a bank without me?"
+  ],
+  "62": [
+   106.7960998,
+   3.4914286,
+   "We lost 'em. I can feel my fingers again."
+  ],
+  "63": [
+   110.3775057,
+   3.1520181,
+   "You two just shared an armrest!"
+  ],
+  "64": [
+   113.6195011,
+   2.0170522,
+   "That mirror owes you money or something?"
+  ],
+  "65": [
+   115.7265306,
+   2.3609977,
+   "Rider! You good? How many fingers?"
+  ],
+  "66": [
+   118.1775057,
+   2.7480726,
+   "Rider! You been practicing behind our backs?"
+  ],
+  "67": [
+   121.0155556,
+   2.4814512,
+   "We're all here. Nobody tell my insurance."
+  ],
+  "68": [
+   123.5869841,
+   4.04,
+   "They lost us. Whoever's breathing like that... stop."
+  ],
+  "69": [
+   127.7169615,
+   4.0,
+   "To drive use the arrow keys or W A S D."
+  ],
+  "70": [
+   131.8069388,
+   2.7565986,
+   "Your deductible just called. It's crying."
+  ],
+  "71": [
+   134.6535147,
+   2.4181859,
+   "Rider tell me that was a rental!"
+  ],
+  "72": [
+   137.161678,
+   3.3469388,
+   "I got it on video! You want me to delete it?"
+  ],
+  "73": [
+   140.5985941,
+   2.0887075,
+   "Chill! You're gonna get us busted!"
+  ],
+  "74": [
+   142.7772789,
+   1.5683447,
+   "Chopper! Get under cover!"
+  ],
+  "75": [
+   144.4356009,
+   2.196644,
+   "They're blocking the road! Look for the gap!"
+  ]
+ },
+ {
+  "12": [
+   0.08,
+   3.4535147,
+   "Rider! You ready to lose again?"
+  ],
+  "14": [
+   3.6234921,
+   3.9622676,
+   "Nah that front wheel's just decoration!"
+  ],
+  "15": [
+   7.675737,
+   3.4686621,
+   "You flew! I saw sky under both tires!"
+  ],
+  "17": [
+   11.2343764,
+   1.9617234,
+   "Yo! Who invited the cops?"
+  ],
+  "18": [
+   13.2860771,
+   1.8955102,
+   "Wait up! This ain't a solo run!"
+  ],
+  "19": [
+   15.2715646,
+   1.9204082,
+   "Miss me? I'm back!"
+  ],
+  "21": [
+   17.2819501,
+   3.3793651,
+   "Ten seconds! First one down buys burritos!"
+  ],
+  "22": [
+   20.7512925,
+   2.8497052,
+   "That's my round! Pay up!"
+  ],
+  "23": [
+   23.6909751,
+   2.5896145,
+   "All right fine! You smoked me."
+  ],
+  "24": [
+   26.3705669,
+   1.877415,
+   "A tie? Run it back!"
+  ],
+  "30": [
+   28.3379592,
+   1.9999093,
+   "Man I sneezed!"
+  ],
+  "31": [
+   30.4278458,
+   2.5745125,
+   "Use last year's. Your hair looked good."
+  ],
+  "33": [
+   33.0923356,
+   2.5064399,
+   "I let you win. Don't play that back."
+  ],
+  "34": [
+   35.6887528,
+   3.3170975,
+   "You owe me a burrito! And guac. I want guac."
+  ],
+  "35": [
+   39.0958277,
+   3.9857596,
+   "Nice wheelie. I hate that it was you."
+  ],
+  "36": [
+   43.1715646,
+   0.8486621,
+   "Cops!"
+  ],
+  "37": [
+   44.1102041,
+   2.9717007,
+   "Slow down Rider! My bike's got asthma!"
+  ],
+  "39": [
+   47.1718821,
+   1.5107937,
+   "That's a tie?"
+  ],
+  "40": [
+   48.7726531,
+   3.7309297,
+   "Bro the brake lights were a hint!"
+  ]
+ },
+ {
+  "12": [
+   0.08,
+   2.0445351,
+   "Wake up the block! Let's roll!"
+  ],
+  "13": [
+   2.2145125,
+   2.1539229,
+   "That's it Rider! Get it up!"
+  ],
+  "14": [
+   4.4584127,
+   2.2137415,
+   "Rider! You're gonna need a runway!"
+  ],
+  "15": [
+   6.7621315,
+   2.5269388,
+   "Spin it! Smoke the whole block!"
+  ],
+  "16": [
+   9.3790476,
+   2.410068,
+   "That's a perfect circle right there!"
+  ],
+  "18": [
+   11.879093,
+   2.4102494,
+   "Hey! Leave a little room for the quads!"
+  ],
+  "19": [
+   14.3793197,
+   2.4381859,
+   "Now that's a crew!"
+  ],
+  "20": [
+   16.907483,
+   2.3912472,
+   "Circle up! Rider's got the floor!"
+  ],
+  "21": [
+   19.3887075,
+   1.8897506,
+   "Who wants to put on a show?"
+  ],
+  "22": [
+   21.3684354,
+   2.1049887,
+   "I was already picking my mug shot."
+  ],
+  "23": [
+   23.5634014,
+   1.7637642,
+   "I got the outside. Send it!"
+  ],
+  "30": [
+   25.4171429,
+   3.4192744,
+   "Whew! I don't know a single phone number by heart!"
+  ],
+  "31": [
+   28.9263946,
+   2.3039456,
+   "Cops! My mom thinks I'm at Pilates!"
+  ],
+  "32": [
+   31.3203175,
+   2.1641723,
+   "Three cars? Who'd you cut off?"
+  ],
+  "33": [
+   33.5744671,
+   4.026576,
+   "Rider slow down! This quad's shaped like a fridge!"
+  ],
+  "34": [
+   37.6910204,
+   2.669932,
+   "I just took a bite out of my seat!"
+  ],
+  "35": [
+   40.4509297,
+   4.0127891,
+   "Rider! I could see your whole oil pan!"
+  ],
+  "36": [
+   44.5536961,
+   2.7195465,
+   "Do that again! I'm charging admission!"
+  ],
+  "37": [
+   47.36322,
+   3.8995465,
+   "Four... five... Hey we got everybody!"
+  ],
+  "38": [
+   51.3527438,
+   3.4362812,
+   "Everybody shut up. Especially you Ace."
+  ],
+  "39": [
+   54.8790023,
+   2.7043537,
+   "Is the bike okay? And you! And you!"
+  ],
+  "40": [
+   57.6733333,
+   2.9451247,
+   "Green line to the ring! I'm late for traffic school!"
+  ],
+  "41": [
+   60.7084354,
+   3.0597279,
+   "Follow the green line! Guess who made bail!"
+  ],
+  "42": [
+   63.8581406,
+   2.4988662,
+   "Bus! Wait! Muni's early?"
+  ],
+  "43": [
+   66.4469841,
+   3.0524717,
+   "Backup? I can't even get my landlord to show up!"
+  ],
+  "44": [
+   69.5894331,
+   2.1820862,
+   "Cops! I'm recording this on Strava!"
+  ],
+  "45": [
+   71.8614966,
+   4.0181859,
+   "Look at us! A whole pack of organ donors!"
+  ],
+  "46": [
+   75.9696599,
+   3.2721995,
+   "Follow the green line! My break ends in ten!"
+  ],
+  "47": [
+   79.3318367,
+   3.1608163,
+   "Hold Space for a wheelie! I got the camera!"
+  ],
+  "48": [
+   82.5826304,
+   2.8653515,
+   "Oh that buffed right out! I'm lying. It's bad."
+  ],
+  "49": [
+   85.5379592,
+   4.0039002,
+   "That car's alarm just learned a new word!"
+  ],
+  "50": [
+   89.6318367,
+   2.7562812,
+   "Well there goes the five-star passenger rating!"
+  ]
+ },
+ {
+  "14": [
+   0.08,
+   2.225941,
+   "Dispatch to patrol. Check the bikes."
+  ],
+  "15": [
+   2.3959184,
+   3.1048073,
+   "Unit twelve respond. Riders on the move."
+  ],
+  "16": [
+   5.5907029,
+   1.8934694,
+   "We have a pursuit. Clear the channel."
+  ],
+  "17": [
+   7.5741497,
+   2.2303401,
+   "All cars. Pursuit is active."
+  ],
+  "18": [
+   9.8944671,
+   1.7615873,
+   "Second unit back them up."
+  ],
+  "19": [
+   11.7460317,
+   1.8406803,
+   "Additional patrol joining pursuit."
+  ],
+  "20": [
+   13.6766893,
+   1.8947392,
+   "Lost visual. Check the side streets."
+  ],
+  "21": [
+   15.6614059,
+   2.0601814,
+   "No eyes on the bikes. Hold the area."
+  ],
+  "23": [
+   17.8115646,
+   2.6150113,
+   "They're back in sight. Resume pursuit."
+  ],
+  "24": [
+   20.5165533,
+   2.7775057,
+   "Negative contact. Call off the search."
+  ],
+  "25": [
+   23.3840363,
+   2.6603628,
+   "All units break off and return to patrol."
+  ],
+  "26": [
+   26.1343764,
+   2.32,
+   "Channel clear. No active calls."
+  ],
+  "27": [
+   28.5443537,
+   2.5,
+   "Units still in pursuit. Keep this channel clear."
+  ],
+  "29": [
+   31.1343311,
+   2.2,
+   "Still searching. No visual."
+  ],
+  "32": [
+   33.4243084,
+   3.3400907,
+   "All units. Pursuit in progress. Maintain radio contact."
+  ],
+  "33": [
+   36.8543764,
+   1.7240816,
+   "Third unit joining the pursuit."
+  ],
+  "34": [
+   38.6684354,
+   2.7003628,
+   "Lost visual. Check the alleys and cross streets."
+  ],
+  "35": [
+   41.4587755,
+   2.5422222,
+   "All units end the search. Resume patrol."
+  ],
+  "36": [
+   44.0909751,
+   2.7611791,
+   "Rider on one wheel. Advise approaching units."
+  ],
+  "37": [
+   46.9421315,
+   2.0843991,
+   "Visual confirmed. Resume pursuit."
+  ],
+  "38": [
+   49.1165079,
+   2.5719728,
+   "Backup on scene. Maintain a safe distance."
+  ],
+  "39": [
+   51.778458,
+   2.9696145,
+   "Pursuit continues. Report direction of travel."
+  ]
+ }
+]

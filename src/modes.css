@@ -1,0 +1,182 @@
+#studio{z-index:90}#mpArt,#startGame svg{stroke:none;fill:initial}#mpArt{fill:#fff}
+#studio{--paper:#fff6e6;--race:#ff803c;--foot:clamp(38px,9vh,100px)}
+#studio.flight:before,#studio:not(.flight) :is(.filmEdge,#flyLines),#studio:not(.flight,.splash) #trackPlay{display:none}
+#flyLines,.filmEdge,#dissolve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#studio #skipFilm{z-index:3}
+#trackPlay .disc{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;border:1px solid #fffb;background:#0005}
+#trackPlay .disc svg{width:51%}
+#studio #trackPlay{background:none;border:0}
+#studio #musicWave{display:block}
+#studio .disc svg,#studio #skipFilm svg{stroke:none;fill:currentColor}
+#studio.flight{background:transparent;--paper:#fff6e6;--race:#ff803c;--margin:clamp(22px,4.4vw,90px);--foot:clamp(38px,9vh,100px);color:var(--paper)}
+#studio.flight .filmEdge{background:linear-gradient(0deg,#040b0ff2,transparent 32%),radial-gradient(ellipse at center,transparent 47%,#04121869);border-block:clamp(10px,3vh,42px) solid #070b0d;pointer-events:none}
+/* Keep the text below the action. Only the backdrop extends behind it. */
+#filmTitle{position:absolute;left:var(--margin);bottom:calc(clamp(18px,5.5vh,78px) + clamp(65px,5.5vw,104px));isolation:isolate;text-transform:uppercase;text-shadow:0 2px 10px #030b11dc;pointer-events:none}
+#filmTitle::before{content:"";position:absolute;inset:-42% -44% -52% calc(-1 * var(--margin));background:radial-gradient(ellipse at 0% 58%,#01101ffc 5%,#021120b5 44%,transparent 72%);z-index:-1}
+#introTitle{font:clamp(34px,min(6.15vw,9.45vh),150px)/.98 Race;letter-spacing:-.024em;margin:.09em 0 0 -.02em;color:#fffdf4;text-shadow:0 .04em 0 #051221,0 .065em 0 var(--shot),0 3px 16px #001123}
+#introLine{font:clamp(18px,min(2.09vw,3.48vh),49px)/1.16 Cond;margin:.31em 0 .55em;text-transform:none;color:#fffdf5;letter-spacing:.012em}
+#introRun{position:relative;background:#f2f4ff40;height:clamp(3px,.46vh,7px);transform:skew(-24deg)}
+#introRun i{position:absolute;inset:0;background:var(--shot);transform-origin:left}
+#introRun::after{content:'';position:absolute;inset:0 -21px 0 auto;width:15px;background:repeating-linear-gradient(90deg,var(--shot) 0 3px,transparent 3px 6px)}
+#dissolve{background:#060b0e;pointer-events:none}
+#skipFilm{position:absolute;right:var(--margin);bottom:var(--foot);display:flex;align-items:center;gap:.84em;border-radius:4px;letter-spacing:.065em;text-transform:uppercase;background:#081116ab;border:1px solid #fff6e672;font:clamp(15px,1.19vw,24px) Cond;padding:.67em .97em;color:var(--paper)}
+#skipFilm svg{color:var(--race)}
+#skipFilm:is(:hover,:focus-visible){background:var(--race);border-color:var(--race);color:#11191b}
+#skipFilm:is(:hover,:focus-visible) svg{color:inherit}
+@media(max-width:700px){
+ #introTitle{font-size:clamp(31px,min(9vw,9.5vh),54px)}
+ #introLine{font-size:clamp(15px,4.6vw,20px)}
+}
+#trackPlay{display:flex;align-items:center;color:#fff5e6;gap:.7em;padding:4px 0;font:clamp(17px,1.28vw,27px) Cond}
+#trackPlay .disc{transition:color .13s,background .13s,border-color .13s}
+#trackPlay:is(:hover,:focus-visible) .disc{color:#0c0f12;background:var(--race);border-color:var(--race)}
+#musicWave{width:6.8em;height:1.7em;position:static;pointer-events:none}
+#studio.flight #trackPlay,#skipFilm{position:absolute;bottom:clamp(18px,5.5vh,78px)}
+#studio.flight #trackPlay{left:var(--margin);z-index:2}
+#studio.splash #trackPlay{position:absolute;right:var(--margin);bottom:5.5vh;z-index:2;text-shadow:0 2px 6px #031221}
+#studio.splash #musicWave{display:none}
+#studio.splash #trackPlay:after{content:'Bay FM';text-transform:uppercase;letter-spacing:.12em}
+#studio.splash #trackPlay[data-state=Muted]:after{content:'Bay FM · Muted'}
+@media(max-width:720px){#musicWave{width:4em}#pitFooter #musicWave{display:none}}
+@media(max-height:500px){#filmTitle{bottom:66px}#introLine{font-size:16px}#skipFilm,#studio.flight #trackPlay{bottom:12px}}
+body:has(#studio:not([hidden])) :is(.tools,#credit){display:none}
+#error:not([hidden]){z-index:110}
+main{font-size:min(1.05vw,1.61vh);top:50.6%}
+#menuTitle{width:30em;height:14.75em;margin:1em 0 1.95em -.4em;font-size:inherit;transform:none;filter:drop-shadow(0 3px 6px #03142680)}
+@media(min-aspect-ratio:2/1){#art{object-position:60% 24%}}
+#home .duo{gap:1.5em;margin-top:1.45em;justify-content:flex-start;font-size:1.26em}
+#home .duo button{gap:.37em}
+#rideModes{display:grid;gap:.45em;width:25.4em}
+#rideModes button{width:100%;background:linear-gradient(100deg,#0a1b2ced,#132637de);border:1px solid #90acc357;border-left:3px solid #8faabb;justify-content:flex-start;height:2.43em;padding:0 .93em;font:italic 1.85em Race;letter-spacing:.025em;transform:skew(-8deg)}
+#rideModes button svg{width:1.05em;height:1.05em;transform:skew(8deg)}
+#rideModes kbd{margin-left:auto;font-size:.69em;transform:skew(8deg)}
+#rideModes button.active,#rideModes button:hover{color:#081528;background:var(--acid);border-color:var(--acid)}
+#rideModes button:is(.active,:hover) kbd{color:inherit;border-color:#06152777}
+#home[inert] #rideModes{pointer-events:none}
+#pausepanel,#settings,#results{width:min(92vw,462px);padding:clamp(19px,4vh,35px)}
+#pausepanel button:not(.deck button),#settings button,#results button{height:clamp(32px,5.3vh,54px)}
+#rideStats{font-size:18px;color:#bbced7}
+#settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ffffff22;height:clamp(39px,6vh,63px);font-size:18px}
+#settings input{margin-left:auto;accent-color:var(--acid);width:38%}
+#settings output{width:2em}
+#board div{width:100%;display:flex;justify-content:flex-start;text-align:left;gap:12px;padding:10px 15px;font-size:17px;border-bottom:1px solid #ffffff19;letter-spacing:.01em;text-transform:none}
+#grade{width:100%;height:clamp(29px,6vh,68px);display:block}
+#rideLabel{color:var(--acid);font-size:.85em;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35em}
+body[data-game=hooligan] #rideLabel,body:not([data-game=hooligan]) :is(.heat,#contract,#goalTask,#radio,#rep){display:none}
+body[data-game=trial] #timer{font-size:1.8em}
+body[data-game=hooligan] #goal.pinned :is(#dir,#what){color:#ffab49}
+body[data-game=trial] #goal[data-cue=brake] :is(#dir,#what,#meters){color:#ff805e}
+body[data-game=trial] #goal[data-cue=jump] :is(#dir,#what,#meters){color:#ffab39}
+#countdown{left:50%;top:40%;transform:translate(-50%,-50%);font:italic 8em Race;color:var(--acid);text-shadow:0 5px 2px #142335,0 0 30px #000}
+#resultTime{font-size:clamp(40px,7vw,76px);margin-bottom:10px}
+#delta{color:var(--acid);font-size:23px}
+#board{margin:18px 0}
+#board div{justify-content:space-between;font-size:20px}
+#board .hot{background:#dcff2426;color:var(--acid)}
+body.compact #hud :is(.deck,#hint,#street,#rideLabel,#rpm){display:none}
+body.compact #mini{scale:.8;transform-origin:left bottom}
+@media(max-aspect-ratio:5/4){main{font-size:min(1.45vw,1.5vh)}}
+@media(max-height:675px){#pausepanel h2{font-size:46px;margin-bottom:8px}#mix{margin:5px 0;padding:3px 9px}}
+@media(max-width:740px){#home .duo{font-size:1.44em}}
+
+#camBtn{top:var(--gap);right:calc(var(--gap) + 52px);background:var(--smoke);border:1px solid #f9feff40;width:43px;height:42px;border-radius:6px;font-size:17px}
+#camBtn:hover{color:var(--acid)}
+#hud.countOnly>:not(#countdown){display:none}
+#profile{position:relative;overflow:hidden}
+#grade{cursor:crosshair}
+#profile:after{content:"";position:absolute;top:23px;bottom:0;left:var(--cursor,-5%);width:2px;background:#ff965c;pointer-events:none}
+@media(min-width:1091px){#hud .deck{right:calc(var(--gap) + 104px)}}
+@media(max-width:740px){#camBtn{display:none}}
+@media(max-height:730px){#pausepanel,#settings{padding-block:15px}#settings label{height:38px}#pausepanel h2,#settings h2{font-size:44px;margin:7px 0}#pausepanel #mix{margin-top:4px}#pausepanel .primary{margin:5px 0}}
+
+
+/* Rider view uses the physical instrument cluster and leaves both hands clear. */
+body.riding #hud #speed,body.riding #hud #hint:not(.rejoin){display:none}
+body.riding #hud #hint.rejoin{bottom:38%;font-size:.9em}
+body.riding #hud #mini{width:clamp(128px,14.1vw,235px)}
+body.riding #hud #street{left:var(--gap);bottom:calc(var(--gap) + clamp(128px,14.1vw,235px) + 10px);max-width:25vw}
+body.riding #hud #street strong{display:block;font-size:1.2em;overflow:hidden;text-overflow:ellipsis}
+body.riding #hud #points{font-size:min(2.5vw,1.88em)}
+@media(max-width:1000px),(max-height:630px){body.riding #hud #street{display:none}}
+
+
+/* Time trial score strip and finish card */
+body:not([data-game=trial]) :is(#skillStats,#barTrack){display:none}
+#skillStats,#raceMedal,#raceActions{display:flex;align-items:center;gap:.65em}
+#skillStats{color:#ffe1a3;font-size:.95em;justify-content:space-between;margin:.4em 0 .25em}
+#timeSaved,#points.goldHit,#finalSaved,body[data-game=trial] #goal[data-cue=bonus] :is(#dir,#what,#meters){color:#ffce56}
+#barTrack{height:3px;background:#77909e66}
+#raceProgress{display:block;height:100%;background:#70f6fb;transition:width .2s}
+body[data-game=trial] #goal strong{display:block;max-width:19vw;overflow:hidden;text-overflow:ellipsis}
+body[data-game=trial] #rideLabel{letter-spacing:.05em;white-space:nowrap;max-width:23vw;overflow:hidden;text-overflow:ellipsis}
+body[data-game=trial] #points{font-size:1.95em}
+#trialBrief{padding:14px 6px;color:#e4e9ec;border-top:1px solid #95cbe93b;font:16px/1.23 Cond}
+#parTime{display:block;font:italic 20px Race;text-transform:uppercase;color:#ffce56;margin-bottom:6px}
+#finishMedal{display:inline-block;color:#102031;background:#bde6ed;text-transform:uppercase;font:italic 20px Race;padding:4px 12px;transform:skew(-6deg)}
+#finishMedal[data-medal=Gold]{background:#ffce56}
+#finishMedal[data-medal=Silver]{background:#d5e2ed}
+#finishMedal[data-medal=Bronze]{background:#f9a567}
+#breakdown{display:grid;grid-template-columns:1.4fr 1.15fr 1fr .9fr;gap:8px;margin:15px 0;padding:12px 0;border-block:1px solid #c6d3de33;font:15px Cond;color:#b9ced5}
+#breakdown strong{display:block;font:19px Cond;margin-top:3px;color:#fff}
+#results #board{margin:10px 0 15px}
+#results #board div{padding:6px 10px;font-size:18px}
+#raceActions .primary{margin:0;font-size:20px;padding:0 14px}
+#nextTrial{background:#355061}
+#nextTrial:hover{background:#436784}
+@media(max-height:700px),(max-width:760px){
+ #trialBrief{padding:6px;font-size:14px}
+ #parTime{font-size:16px;margin:0}
+ #results #board div{padding:4px 8px}
+ #results #resultTime{font-size:48px}
+ #breakdown{margin:8px 0;padding:6px 0}
+}
+@media(max-height:560px),(max-width:620px){#parRule{display:none}}
+body[data-game=trial] #points.slowHit{color:#ff7848}
+body:not([data-game=trial]) #following{display:none}
+#following{position:absolute;right:0;top:calc(100% + 4px);border-radius:3px;background:var(--smoke);color:#c2f8ff;padding:.35em .75em;text-transform:uppercase;font-size:.91em;letter-spacing:.06em;white-space:nowrap}
+@media(max-width:1090px){body[data-game=trial] #hud .deck{top:calc(var(--gap) + 8.3em)}}
+@media(max-width:790px){body[data-game=trial] #hud .deck{display:none}}
+@media(max-width:650px){
+ body[data-game=trial] #hud .cluster{min-width:10em;padding:.4em .65em}
+ body[data-game=trial] #timer{font-size:1.45em}
+ body[data-game=trial] #goal{left:auto;right:var(--gap);transform:none;top:calc(var(--gap) + 45px);gap:.42em}
+ body[data-game=trial] #goal strong{max-width:26vw;font-size:1em}
+ body[data-game=trial] #goal small{letter-spacing:0}
+ body[data-game=trial] #points{top:30%;font-size:1.45em}
+}
+
+/* Match the radio colors and keyboard hints on the road. The middle of
+   the frame stays open for the riders, the police and the landing. */
+#studio:not(.flight) :is(#demoScore,#demoVoice){display:none}
+#demoVoice,#demoScore{position:absolute;top:var(--foot);pointer-events:none;background:linear-gradient(115deg,#05111bf2,#061521dc);color:var(--paper);clip-path:polygon(.64em 0,100% 0,calc(100% - .64em) 100%,0 100%)}
+#demoVoice{left:var(--margin);font:clamp(18px,min(1.85vw,3vh),44px)/1.16 Cond;padding:.52em 1.35em .68em 1.18em;max-width:46vw}
+.demoCaller{display:flex;align-items:center;gap:.15em;color:var(--caller);font:.75em/1 Race;letter-spacing:.065em;text-transform:uppercase;margin-bottom:.4em}
+.demoCaller b{font:1.04em/1 Cond;letter-spacing:.04em;background:var(--caller);color:#061421;transform:skew(-10deg);padding:.1em .39em;margin-right:.32em}
+.demoCaller span{margin-right:.48em}
+.demoCaller i{width:.15em;height:.82em;background:currentColor;scale:1 .52}
+.demoCaller i:nth-of-type(2n){scale:1 1;animation-delay:-.21s}
+.demoCaller i:nth-of-type(3){animation-delay:-.08s}
+.demoCaller i:nth-of-type(4){animation-delay:-.33s}
+#demoWords{letter-spacing:.014em;color:#fff}
+#studio :is(#demoWords,#introLine) kbd{display:inline-block;background:#fff6e6;color:#061923;text-shadow:none;font:.83em/1 Cond;letter-spacing:.025em;text-transform:uppercase;border:0;padding:.11em .34em .09em;box-shadow:0 .1em #91a9ba;border-radius:.16em;vertical-align:.04em}
+#introLine{min-height:1.2em;width:0;min-width:100%;white-space:nowrap}
+#demoScore[data-beat=land]{left:var(--margin);right:auto}
+#demoScore{--signal:#dafe2e;right:var(--margin);font:clamp(22px,min(2.55vw,4.3vh),55px)/1 Race;text-transform:uppercase;padding:.5em .96em .46em;min-width:7.5em}
+#demoStat{font:.55em/1 Cond;letter-spacing:.16em;color:#fff8eb}
+#demoValue{margin:.2em 0 .27em;color:var(--signal);font-variant-numeric:tabular-nums}
+.demoStrip{overflow:hidden;position:relative;background:var(--signal);height:.105em;transform:skew(-22deg)}
+.demoStrip i{display:block;position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 .47em,#07131d .47em .58em)}
+#demoScore:is([data-beat=wheel],[data-beat=tandem]){--signal:#ffad63}
+#demoScore:is([data-beat=chase],[data-beat=escape]){--signal:#ff7860}
+#demoScore:is([data-beat=chase],[data-beat=escape]) .demoStrip{height:.16em;background:linear-gradient(90deg,#ff514a 50%,#4fa4ff 50%)}
+#demoScore:is([data-beat=trial],[data-beat=air]){--signal:#93dcff}
+@media(prefers-reduced-motion:no-preference){
+ .demoCaller i{animation:filmWave .32s ease-in-out infinite alternate}
+ .demoStrip i{left:-.58em;animation:filmFlow .6s linear infinite}
+ #demoScore:is([data-beat=tandem],[data-beat=land]) #demoValue{transform-origin:left;animation:filmBonus .46s ease-out}
+ #demoScore:is([data-beat=chase],[data-beat=escape]) .demoStrip i{background:linear-gradient(90deg,#05121de6,transparent);animation:filmSiren .57s linear infinite alternate}
+}
+@keyframes filmWave{from{scale:1 .22}to{scale:1 1.14}}
+@keyframes filmFlow{to{translate:.58em 0}}
+@keyframes filmBonus{0%{scale:.84}48%{scale:1.14}100%{scale:1}}
+@keyframes filmSiren{to{transform:scaleX(-1)}}

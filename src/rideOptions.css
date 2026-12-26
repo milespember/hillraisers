@@ -1,0 +1,74 @@
+/* Time of day uses the same stills and selected state on both screens. */
+#mapSky[data-sky="Night"]::before{content:"☾";color:#adceff}
+#dayPicker{
+ margin:auto;width:min(94vw,1140px);padding:clamp(20px,3vw,40px);
+ background:radial-gradient(ellipse at 87% -34%,#29516b,transparent 60%),linear-gradient(128deg,#10263a,#06111e);
+ border:1px solid #7393a783;border-top:4px solid var(--acid);border-radius:6px;color:var(--paper);
+ box-shadow:0 25px 90px #000a
+}
+#dayPicker::backdrop{background:#010b18be;backdrop-filter:blur(9px)}
+#dayPicker header{padding:0 0 2.4vh;justify-content:space-between}
+#dayPicker small{font:16px/1 Cond;color:var(--acid);letter-spacing:.16em;text-transform:uppercase}
+#dayPicker h2{font:italic clamp(35px,4.6vw,65px)/1 Race;text-transform:uppercase;margin:.12em 0 0}
+#closeTime{font:19px Cond;border:1px solid #7793a878;border-radius:4px;padding:.55em .85em}
+#closeTime:hover{border-color:var(--acid);color:var(--acid)}
+.timeTiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.76vw,12px)}
+:is(#dayPicker,#settings) .timeTiles button{
+ --tile:clamp(18px,min(1.87vw,2.98vh),26px);isolation:isolate;position:relative;overflow:hidden;align-items:flex-start;
+ padding:.52em;justify-content:space-between;flex-direction:column;
+ height:clamp(102px,17vh,168px);border:2px solid #728c9e82;border-radius:5px;
+ color:var(--paper);background:#162a3c;font-size:var(--tile);text-shadow:0 1px 6px #000;
+ transition:border-color .15s,translate .2s var(--quick),color .15s
+}
+#dayPicker .timeTiles button{height:clamp(165px,32vh,280px);--tile:clamp(21px,2.18vw,32px)}
+.timeTiles img,.timeTiles button::before{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.timeTiles img{object-fit:cover;object-position:50% 50%;z-index:-2;transition:scale .5s var(--quick)}
+.timeTiles button::before{content:"";z-index:-1;background:linear-gradient(0deg,#031120f5 0%,#031120b3 21%,#07152705 59%,#0b142868)}
+.timeTiles time{font:.71em/1 Cond;letter-spacing:.09em;background:#051123ac;padding:.2em .44em;border-radius:2px}
+.timeTiles strong{font:italic 1em/1 Race;letter-spacing:.01em;transform:skew(-4deg)}
+.timeTiles button i{display:none;position:absolute;right:.44em;top:.44em;width:1em;height:1em;border-radius:50%;background:var(--acid);box-shadow:0 1px 7px #03112085}
+.timeTiles button i:after{content:"";position:absolute;left:28%;top:20%;width:44%;height:27%;transform:rotate(-45deg);border-left:2px solid #04101c;border-bottom:2px solid #04101c}
+:is(#settings,#dayPicker) .timeTiles button:is([aria-pressed=true],[aria-checked=true]){border-color:var(--acid);color:var(--acid)}
+.timeTiles button:is([aria-pressed=true],[aria-checked=true]) i{display:block}
+:is(#settings,#dayPicker) .timeTiles button:is(:hover,:focus-visible){border-color:white;translate:0 -3px}
+.timeTiles button:is(:hover,:focus-visible) img{scale:1.09}
+#dayPicker button:focus-visible,#settings [role=radio]:focus-visible{outline:2px solid white;outline-offset:2px}
+#overlay #settings{width:min(95vw,1040px);padding-block:clamp(17px,3.2vh,34px)}
+#overlay #settings h2{font-size:clamp(40px,min(5.2vw,7.7vh),72px);margin-bottom:.27em}
+#overlay #settings h3{margin-bottom:.38em}
+#settings .setupGrid{margin-top:clamp(13px,2.4vh,26px)}
+#settings .optionRow{display:grid;align-items:center;grid-template-columns:23% 1fr;border-bottom:1px solid var(--edge);font:18px Cond}
+#settings .optionRow,#settings label,#settings #muteAll{height:clamp(39px,6vh,58px)}
+#settings .segments{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+#settings .segments button{
+ justify-content:center;text-transform:uppercase;font:clamp(14px,1.25vw,17px)/1 Cond;
+ letter-spacing:.02em;border:1px solid #7598ab3d;border-radius:3px;
+ padding:0 2px;height:clamp(30px,4.5vh,41px);color:#ccdce8;background:#47657d38;
+ transition:background-color .18s,color .18s,border-color .18s
+}
+#overlay #settings .segments [role=radio][aria-checked=true]{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+#settings .setupActions{margin-top:clamp(14px,2.4vh,26px)}
+#settings input{width:58%}
+@media(max-width:1110px){
+ #mapTools #mapLight{display:flex}
+ #mapLight button:not(#mapSky){display:none}
+ #mapTools #mapSky{min-width:80px;font-size:15px}
+}
+@media(max-height:710px){
+ #overlay #settings{max-height:97dvh;padding-block:13px}
+ #overlay #settings h2{font-size:39px;margin:.08em 0 .21em}
+ #overlay #settings h3{font-size:16px;margin-bottom:4px}
+ #settings .setupGrid{margin-top:12px}
+ #settings .optionRow,#settings label,#settings #muteAll{height:clamp(36px,6.1vh,42px);font-size:16px}
+ #settings .setupActions{margin-top:12px}
+ #settings .setupActions button{height:38px}
+ #settings .timeTiles button{height:clamp(86px,17vh,118px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #dayPicker[open],.timeTiles button{animation:timeEnter .32s var(--quick) backwards;animation-delay:calc(var(--n,0)*45ms)}
+ @keyframes timeEnter{from{opacity:0;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .timeTiles img,:is(#settings,#dayPicker) .timeTiles button{transition:none;translate:none;scale:1}
+}
+#quickTime img{object-position:66% 50%}

@@ -1,0 +1,109 @@
+/* The current objective gives way to a single police instruction. */
+#hud .heat{margin-top:.5em;letter-spacing:.06em;font-size:.88em;text-transform:uppercase}
+#hud #bars i{transition:background-color .3s}
+#heatHint{font:500 .81em/1.24 -apple-system,BlinkMacSystemFont,Arial;color:#cddde9;margin-top:.4em}
+#hud.chased :is(.heat,#heatHint,#contract){display:none}
+body[data-game=hooligan] #hud #contract{top:calc(var(--gap) + 5.15em)}
+body[data-game=hooligan] #hud:has(#heatHint:not([hidden])) #contract{top:calc(var(--gap) + 6.55em)}
+body[data-game=hooligan] #hud #goal strong{overflow:hidden;text-overflow:ellipsis}
+body[data-game=hooligan] #hud #goalTask{max-width:34vw;white-space:normal;width:max-content}
+body[data-game=hooligan] #hud #street{max-width:24vw}
+body[data-game=hooligan] #hud #street strong{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+body[data-game=hooligan] #hud:not(:has(#hint[hidden])) #street{visibility:hidden}
+@media(max-width:1100px){body[data-game=hooligan] #hud #hint{display:none}}
+#pressure{inset:0;background:radial-gradient(ellipse at center,transparent 54%,#c32f1922 76%,#eb362983);transition:opacity .2s;opacity:0}
+#hud #risk{
+ --signal:#ffbd56;top:var(--gap);padding:.78em 1.03em;width:min(22.4em,37vw);
+ background:linear-gradient(120deg,#101f30f7,#041120f5);border-radius:8px;
+ box-shadow:0 6px 24px #0004,inset 4px 0 var(--signal);
+ transition:opacity .22s,translate .26s,box-shadow .32s
+}
+#hud #risk[data-phase=""]{opacity:0;translate:0 -6px}
+#hud #risk[data-phase=chase]{--signal:#ff9073}
+#hud #risk[data-phase=arrest]{--signal:#ff925c}
+#hud #risk[data-phase=urgent]{--signal:#ff6c55}
+#hud #risk[data-phase=release]{--signal:#d6f94b}
+#hud #risk[data-phase=search]{--signal:#75eaff}
+.policeHead,.policeAction,#patrolInfo{display:flex;align-items:center}
+.policeHead{justify-content:space-between;gap:.5em}
+#patrolInfo{gap:.25em;color:#f0f5fa;text-transform:uppercase;letter-spacing:.06em;font-size:1em}
+#bearing{color:var(--signal);width:1.15em;height:1.15em}
+#riskTime:empty{display:none}
+#riskTitle,#riskTime{font:italic 1.54em/1 Race;text-transform:uppercase;letter-spacing:.023em}
+#riskTitle{color:var(--signal);transition:color .26s}
+#riskTime{color:white;transition:color .25s}
+#risk[data-phase=urgent] #riskTime{color:var(--signal)}
+.policeAction{gap:.5em;margin-top:.42em}
+#riskAction{color:white;font:600 .96em/1.32 -apple-system,BlinkMacSystemFont,Arial;white-space:normal}
+#hud #gasKey{color:#0b1420;background:var(--signal);border:none;font-size:1.06em}
+#riskMeter{height:.42em;margin-top:.63em;background:#ffffff29;overflow:hidden;border-radius:2px}
+#riskFill{display:block;height:100%;transform-origin:left;background:var(--signal);transform:scaleX(0);transition:background-color .28s,transform .09s linear}
+
+#hud.chased #alarm.closure{top:max(18%,calc(var(--gap) + 6.5em))}
+@media(max-width:1020px){
+ body[data-game=hooligan] #hud{--gap:16px}
+ body[data-game=hooligan] #hud .cluster{font-size:13px}
+ #hud #risk{width:min(34vw,320px)}
+ #hud #riskTitle,#hud #riskTime{font-size:1.34em}
+}
+@media(max-height:620px),(max-width:780px){
+ #hud #contract{display:none}
+ body[data-game=hooligan] #hud{--gap:10px}
+ body[data-game=hooligan] #hud .cluster{font-size:12px}
+ body[data-game=hooligan] #hud #goal{font-size:12px}
+ #hud #risk{font-size:12px;width:min(37vw,290px)}
+ body[data-game=hooligan] #hud #goalTask{white-space:normal;width:max-content;max-width:30vw}
+}
+@media(max-width:680px){
+ #hud #risk,body[data-game=hooligan] #hud #goal{top:calc(var(--gap) + 85px);width:min(90vw,320px)}
+ body[data-game=hooligan] #hud #goal strong{max-width:43vw}
+ body[data-game=hooligan] #hud #goalTask{max-width:70vw}
+ body[data-game=hooligan] #hud #radio{top:calc(var(--gap) + 165px);width:min(62vw,250px)}
+ body[data-game=hooligan] #hud :is(#hint,#street){display:none}
+ body[data-game=hooligan] #hud #points{top:42%}
+}
+/* Hold the street at the instant of capture, then dissolve into the ride log. */
+#capture{
+ display:grid;place-items:center;pointer-events:none;visibility:hidden;
+ opacity:0;transition:opacity .36s,visibility 0s .36s;
+ background:linear-gradient(#0512218c,#091322b5 45%,#081422d9);
+ text-align:center;text-transform:uppercase
+}
+body[data-view=caught] #capture{visibility:visible;opacity:1;transition:opacity .55s}
+#capture>div{translate:0 12px;transition:translate .56s cubic-bezier(.2,.76,.27,1)}
+body[data-view=caught] #capture>div{translate:0 0}
+#capture span,#capture small{font:clamp(14px,1.45vw,24px) Cond;letter-spacing:.21em;color:#fff}
+#capture span{display:flex;align-items:center;justify-content:center;gap:1.1em}
+#capture span:before,#capture span:after{content:"";height:3px;width:3em;background:#ff6f4d;transform:skew(-18deg)}
+#capture strong{display:block;color:#ff744e;font:italic clamp(66px,11vw,180px)/1 Race;margin:.06em 0 .1em;text-shadow:0 4px 20px #03122077}
+#view{transition:filter .36s ease}
+body[data-view=caught] #view{filter:saturate(.36) brightness(.78)!important}
+/* Panel changes take effect immediately for input and simulation. Only the
+   painted layers overlap, including when reversing a transition with Esc. */
+#overlay>section{grid-area:1/1}
+#overlay,#hud,#home,#loading,#overlay>section,#hint,#job,#ribbon,#balanceMeter{
+ transition:opacity .24s ease,display .24s allow-discrete
+}
+#overlay>section{transition:opacity .21s,translate .25s ease-out,display .21s allow-discrete}
+#overlay>section[hidden]{translate:0 5px}
+#overlay[hidden],#hud[hidden],#home[hidden],#loading[hidden],#overlay>section[hidden],
+#hint[hidden],#job[hidden],#ribbon[hidden],#balanceMeter[hidden]{opacity:0}
+[hidden],[hidden] *{pointer-events:none!important}
+@starting-style{
+ #overlay,#hud,#home,#loading,#overlay>section,#hint,#job,#ribbon,#balanceMeter{opacity:0}
+ #overlay>section{translate:0 9px}
+}
+#loading{pointer-events:none}
+#loading:not([hidden]){transition-delay:.1s,0s}
+#hud #points,#hud #alarm{transition:opacity .19s,translate .21s}
+#hud .faded{opacity:0;translate:0 5px}
+@media(prefers-reduced-motion:reduce){
+ #capture>div,#overlay>section,#hud #contract,#hud .deck,#hud #points,#hud #alarm,#hud #risk{translate:none!important}
+ #overlay,#hud,#home,#loading,#overlay>section,#capture,#view,#patrolInfo,#hud #contract,#hud .deck,#hud #risk{transition-duration:.08s}
+}
+
+/* Cover the street until its collision geometry and camera are in place. */
+#loading:not([hidden]){transition:none;opacity:1;pointer-events:auto;background:#091827}
+body[data-view=tour] #home[hidden],body[data-view=home] #home:not([hidden]){transition:none}
+#error{z-index:120;overflow-wrap:anywhere}
+#error button{padding:.6em 1em;background:#fff6e6;color:#141e23;border-radius:4px}
