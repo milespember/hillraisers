@@ -1259,8 +1259,9 @@ function eventStep(p,dt,landing,x0,z0){
  wanted.add(meet.kind===DONUT?10:6)
  race.charge(r.place===1?.5:.25)
  const summary=ordinal(r.place)+'   ·   +'+r.pay.toLocaleString('en-US')+' rep'
- if(r.last){getaway(summary);return}
- street.announce(meet.kind===GATE?'Checkpoint cleared':'Donut complete',summary+(r.banked?'   ·   Banked '+r.banked.toLocaleString('en-US'):''),'good',2.2,true)
+ const bonus=r.bonus?'Wheelie bonus +'+r.bonus:''
+ if(r.last){getaway(summary+(bonus?'   ·   '+bonus:''));return}
+ street.announce(bonus||(meet.kind===GATE?'Checkpoint cleared':'Donut complete'),summary+(r.banked?'   ·   Banked '+r.banked.toLocaleString('en-US'):''),'good',2.2,true)
  if(!r.hot&&G.life.canChat(G.elapsed))G.radio.cue(r.place===1?'ringWon':'nextRing')
  nextStage()
 }
@@ -1899,7 +1900,7 @@ function hud(){
  direction=bearing-p.yaw
  $('dir').style.transform='rotate('+(direction-pi*.5)+'rad)';
  }
- G.instruments.ring(showRing?G.meet:null,p,!!G.crashTimer,direction,!!threat||!!G.downed)
+ G.instruments.ring(showRing?G.meet:null,p,!!G.crashTimer,direction,!!threat||!!G.downed,race.multiplier())
  G.instruments.donut(p,showRing?G.meet:null,G.tt||G.crashTimer)
  if(hunting()&&!$('goal').hidden)eventHUD(back)
  if(!G.tt)caption('points',bonusUntil>G.elapsed?(hunting()?'Wheelie run  +200':'Wheelie run  ·  66 ft'):p.air&&p.airTime>.2?(G.view===1?'':'AIR  '+p.airTime.toFixed(2)+' s'):G.tagTime>0?G.stunt:'');const stop=G.blocks.approach(player);

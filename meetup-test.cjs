@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const url=process.env.GAME_URL||'http://127.0.0.1:8642/';
 (async()=>{
-const b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--enable-gpu','--use-angle=metal','--ignore-gpu-blocklist']});
+const b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--mute-audio','--enable-gpu','--use-angle=metal','--ignore-gpu-blocklist']});
 try{
 const p=await b.newPage({viewport:{width:1280,height:800}}),errors=[],external=new Set();
 p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'||m.text().includes('Audio processor failed'))errors.push(m.text().slice(0,160))});p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(url))external.add(r.url().slice(0,100))});
@@ -16,6 +16,13 @@ await ready();await click('startGame');await key('Escape');await key('g');await 
 await p.waitForFunction(()=>q.radio.played>0)
 await p.evaluate(()=>{
  scoot.freeze=true
+ const arrive=q.race.arrive
+ window.finishes=[]
+ q.race.arrive=()=>{
+  const multiplier=q.race.multiplier(),r=arrive()
+  if(r)finishes.push({...r,multiplier})
+  return r
+ }
  window.run=n=>{while(n--)q.frame(1/30,()=>{},true)}
  q.keys.KeyW=true
  q.ctx.traffic.cars.splice(0)
@@ -54,27 +61,24 @@ for(let stage=1;stage<=5;stage++){
  if(stage<3)await shot('stage'+stage)
  assert.equal(before[2],false)
  assert(before[4])
- assert.equal(before[1],gate?'Space to lift':'Hold Shift + ← or → to donut')
- if(stage===1){
-  const miss=await p.evaluate(()=>{
-   q.place(spot(3),false);q.player.v=12;run(14)
-   return [q.meet.misses,q.state.meetCount,ringTitle.textContent,ringMove.textContent]
-  })
-  console.log('Miss',miss)
-  assert.deepEqual(miss,[1,0,'Turn back','Wheelie through the gate'])
-  await shot('miss')
+ if(gate){
+  assert.equal(before[0],'Ride through the gate')
+  assert.match(before[1],/^Wheelie bonus \+\d+ rep · Space$/)
+ }else{
+  assert.equal(before[0],'Do one full donut')
+  assert.equal(before[1],'Hold Shift + ← or → to donut')
  }
- const start=await p.evaluate(gate=>{
+ const start=await p.evaluate(({gate,stage})=>{
   if(gate){
-   q.place(spot(10),false);q.player.v=13;q.keys.KeyW=true;q.keys.Space=true
+   q.place(spot(10),false);q.player.v=13;q.keys.KeyW=true;q.keys.Space=stage===3
   }else{
    q.keys.ShiftLeft=true;q.keys.ArrowLeft=true
   }
   run(gate?17:46)
   return [q.meet.progress,q.player.wheel,q.player.twist,q.state.crashTimer]
- },gate)
+ },{gate,stage})
  console.log('Trick',start)
- assert(gate?start[1]>=.39:start[0]>0&&start[0]<1)
+ assert(gate?(stage===3?start[1]>=.39:start[1]===0):start[0]>0&&start[0]<1)
  if(stage===2)await shot('donut')
  const result=await p.evaluate(stage=>{
   for(let i=0;i<95&&q.state.meetCount<stage;i++)run(1)
@@ -83,6 +87,13 @@ for(let stage=1;stage<=5;stage++){
  },stage)
  console.log('Cleared',result)
  assert.equal(result[0],stage)
+ const finish=await p.evaluate(()=>finishes.at(-1))
+ const {place,pay,bonus,multiplier}=finish
+ console.log('Payout',finish)
+ assert.equal(bonus,stage===3?200*multiplier:0)
+ assert.equal(pay,([600,360,220,120,60][place-1]+(gate?350:450))*multiplier+bonus)
+ assert.equal(await p.evaluate(()=>finishes.length),stage)
+ if(stage===3)await shot('wheelieBonus')
  assert.equal(result[2],stage===5)
 }
 assert.deepEqual(errors,[])

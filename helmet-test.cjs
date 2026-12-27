@@ -59,7 +59,7 @@ assert.equal(await p.evaluate(()=>heatPanel.dataset.trend),'down')
 assert.equal(await p.evaluate(()=>getComputedStyle(heatValue).color),'rgb(97, 245, 212)')
 await p.evaluate(()=>{
  q.keys.ShiftLeft=q.keys.ArrowLeft=true
- for(let j=0;j<660&&q.state.heat<50;j++)run(1)
+ for(let j=0;j<660&&!q.wanted.active;j++)run(1)
  delete q.keys.ShiftLeft;delete q.keys.ArrowLeft;q.place(atStart,false)
  for(let j=0;j<410&&!q.cops.length;j++)run(1)
  run(6)
@@ -67,7 +67,7 @@ await p.evaluate(()=>{
 console.log('Police',await p.evaluate(()=>stats()))
 await shot('behind')
 assert(await p.isVisible('#heatValue'))
-assert(await p.evaluate(()=>q.state.level===1&&q.state.heat>=50&&q.state.heat<75&&document.querySelectorAll('#tiers .live').length===1))
+assert(await p.evaluate(()=>q.state.level===1&&q.state.heat>=40&&q.state.heat<62&&document.querySelectorAll('#tiers .live').length===1))
 assert(await p.evaluate(()=>q.cops.length&&document.querySelector('.rearTag.unit:not([hidden])')))
 await p.setViewportSize({width:1024,height:576})
 await p.evaluate(()=>run(2));await shot('minimum')

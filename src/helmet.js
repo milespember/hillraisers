@@ -1,4 +1,5 @@
-import {ringEdge} from './rings.js'
+import {ringEdge,wheelieBonus} from './rings.js'
+import {lifted} from './tricks.js'
 import {feetText,distanceText} from './units.js'
 import {RADAR,WARNING,RESPONSE} from './heat.js'
 // Bearing is relative to the view, zero straight ahead. Keep riders in their
@@ -182,7 +183,7 @@ export function helmet(clearInView){
   if(!trend)baseline=n
   note.hidden=!!level||n===0&&t>7
   copy(note,level?'':trend<0?'Cooling  ·  Ride clean':
-   n>=WARNING?'Patrol at 50%  ·  Ride clean':layLow?'Escaped  ·  Ride clean':
+   n>=WARNING?'Patrol at '+RESPONSE+'%  ·  Ride clean':layLow?'Escaped  ·  Ride clean':
    n>0?'Ride clean to lose heat':'Police respond at '+RESPONSE+'%')
   previous=n;band=phase
  }
@@ -202,7 +203,7 @@ export function helmet(clearInView){
    lastTask=line
   }
  }
- function ring(m,p,down,bearing,danger){
+ function ring(m,p,down,bearing,danger,multiplier=1){
   const card=get('ringTask'),d=m?hypot(m.x-p.x,m.z-p.z):Infinity
   card.hidden=!m||down||danger||d>max(115,p.v*6)&&!m.inside&&!m.missed
   if(card.hidden)return
@@ -212,23 +213,19 @@ export function helmet(clearInView){
   let title=m.brief.name,line=''
   if(away){
    title='Turn back'
-   line=m.gate?'Wheelie through the gate':'Return to the donut zone'
+   line=m.gate?'Ride between the posts':'Return to the donut zone'
   }else if(m.gate){
-   if(d<max(35,p.v*2.6)||m.misses>=2){
-    title='Wheelie through the gate'
-    if(p.wheel<.39){
-     // A full pull too early can tip the bike before it reaches the gate.
-     line=d<=max(9,p.v*1.25)?'Hold Space':m.misses>=2?'Lift with Space just before the posts':'Space to lift'
-    }
-   }
+   title='Ride through the gate'
+   const bonus='Wheelie bonus +'+wheelieBonus*multiplier+' rep'
+   line=lifted(p)?bonus:bonus+' · '+(d<=max(9,p.v*1.25)?'Hold Space':'Space')
   }else if(m.inside){
    if(m.progress>0)title='Complete one full turn'
    else{
-    if(p.v>=20)title='Slow down'
+    title=p.v>=20?'Slow down':'Do one full donut'
     line='Hold Shift + ← or → to donut'
    }
   }else{
-   line=m.misses>=2?'Slow down and stay inside the circle':'Slow down and enter the circle'
+   line='Complete one full donut inside'
   }
   const state=away?'miss':m.inside?'inside':'near'
   if(card.dataset.state!==state)card.dataset.state=state

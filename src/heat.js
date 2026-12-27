@@ -1,6 +1,6 @@
 // One meter for offences, deployment, contact, search and the quiet ride home.
 // Time comes exclusively from the fixed simulation step.
-export const RADAR = 25, WARNING = 40, RESPONSE = 50
+export const RADAR = 25, WARNING = 32, RESPONSE = 40
 // 1 patrol, 2 ramming, 3 roadblocks, 4 interceptors, 5 air support
 export const thresholds = [0, RESPONSE, 62, 74, 87, 100]
 export const LEVELS = thresholds.length-1

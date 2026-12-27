@@ -78,7 +78,7 @@ const result=await page.evaluate(()=>{
   ring.arrived=i<5
   if(ring.arrived)race.arrive()
  }
- // Arriving on two wheels cannot launch the getaway or bank points.
+ // Starting on the line without crossing cannot launch the getaway or bank points.
  const before=G.rep
  q.step(1/120)
  const through=!race.finale&&before===G.rep&&!ring.arrived

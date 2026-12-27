@@ -28,7 +28,7 @@ assert.notEqual(await p.evaluate(()=>q.meet.name),result[0]);
 console.log('Meetups',result,await p.evaluate(()=>[q.meet.name,q.meet.kind]));
 // Turn left into the open lane. A right-hand donut here can clip the curb or queue.
 await p.keyboard.down('Shift');await p.keyboard.down('a');
-await p.evaluate(()=>{window.staging={...q.player};for(let i=0;i<120&&q.state.heat<50;i++)go(.1)});await p.keyboard.up('a');await p.keyboard.up('Shift');
+await p.evaluate(()=>{window.staging={...q.player};for(let i=0;i<120&&!q.wanted.active;i++)go(.1)});await p.keyboard.up('a');await p.keyboard.up('Shift');
 let spawn=await p.evaluate(()=>{
  q.place(staging,false);
  for(let n=0;n<450&&!q.cops.length;n++)go(.033);
