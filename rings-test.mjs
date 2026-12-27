@@ -5,23 +5,24 @@ const m={x:0,z:0,kind:GATE,gate:{dx:0,dz:-1,half:5}}
 const p={x:0,z:-.1,v:5,wheel:0,spinDir:0,twist:0}
 const step=(x0=0,z0=.1,disabled=false)=>rideRing(m,p,Math.hypot(p.x,p.z),1/120,disabled,x0,z0)
 resetRing(m)
-assert.equal(step(),'miss')
-assert(m.missed&&!m.arrived)
-p.z=-27
-assert.equal(step(0,-26),undefined)
-p.z=-15;step(0,-15.1)
-p.z=.1
-assert.equal(step(0,-.1),'miss')
-assert.equal(m.misses,2)
-p.wheel=.42;p.z=-.1
-assert.equal(step(0,.1),'clear')
+assert.equal(step(),'clear')
+assert(m.arrived&&!m.wheelie&&!m.missed)
+assert.equal(step(),undefined)
 resetRing(m)
 p.z=.1
 assert.equal(step(0,-.1),'clear')
-assert.equal(step(0,-.1),undefined)
+assert(!m.wheelie)
 resetRing(m)
-p.z=-.1;p.air=true
-assert.equal(step(),'miss')
+p.wheel=.42;p.z=-.1
+assert.equal(step(),'clear')
+assert(m.wheelie)
+assert.equal(step(),undefined)
+resetRing(m)
+assert(!m.wheelie)
+p.air=true
+assert.equal(step(),'clear')
+assert(!m.wheelie)
+resetRing(m)
 p.air=false;p.deck={}
 assert.equal(step(),undefined)
 p.deck=null

@@ -186,13 +186,13 @@ The city simulates a moving area around the rider. Density adjusts with graphics
 
 ### Stay free
 
-In Hooligan Mode the clock starts when you move. Speed, wheelies, donuts, blocked traffic and close passes build police heat. Amber means heat is rising and teal means it’s falling. The scanner picks up reports at 25%. Before dispatch or after an escape, ride clean for five seconds to start cooling. Speed only adds heat above 50 mph on city streets or 80 mph on highways. Stunts, collisions, close passes and blocking traffic interrupt the clean streak.
+In Hooligan Mode the clock starts when you move. Speed, wheelies, donuts, blocked traffic and close passes build police heat. Amber means heat is rising and teal means it’s falling. The scanner picks up reports at 25%. The high-heat warning appears at 32%. Before dispatch or after an escape, ride clean for five seconds to start cooling. Speed only adds heat above 50 mph on city streets or 80 mph on highways. Stunts, collisions, close passes and blocking traffic interrupt the clean streak.
 
-**Police respond at 50%.** Once a patrol spots you, speeding and stunts bring backup. Getting stuck in a queue stops adding heat after four seconds. Hold a clean lead of about 180 feet for a moment to start shedding heat, even on an open road. You still need to break sight to lose the last patrol. Clearing ring five starts the final getaway at 100%. After 6 and 15 seconds in sight, dispatch can add a patrol at each step, up to six pursuing cars. Backup looks for cross streets and turns ahead. A cruiser more than 230 feet behind for 1.5 seconds can hand its spot to a fresh unit if another patrol is close. These swaps happen at most once every five seconds. Breaking sight or holding a clean 180-foot lead pauses new arrivals.
+**Police respond at 40%.** Once a patrol spots you, speeding and stunts bring backup. Getting stuck in a queue stops adding heat after four seconds. Hold a clean lead of about 180 feet for a moment to start shedding heat, even on an open road. You still need to break sight to lose the last patrol. Clearing ring five starts the final getaway at 100%. After 6 and 15 seconds in sight, dispatch can add a patrol at each step, up to six pursuing cars. Backup looks for cross streets and turns ahead. A cruiser more than 230 feet behind for 1.5 seconds can hand its spot to a fresh unit if another patrol is close. These swaps happen at most once every five seconds. Breaking sight or holding a clean 180-foot lead pauses new arrivals.
 
 | Heat | Police response | Search timer | Heat after escape |
 | --- | --- | --- | --- |
-| 50% | Up to 2 patrols | 7 seconds | 14% |
+| 40% | Up to 2 patrols | 7 seconds | 14% |
 | 62% | Up to 3 patrols and ramming | 8 seconds | 17% |
 | 74% | Roadblocks | 9 seconds | 20% |
 | 87% | Up to 4 units with interceptors | 10 seconds | 23% |
@@ -200,7 +200,7 @@ In Hooligan Mode the clock starts when you move. Speed, wheelies, donuts, blocke
 
 **Break sight.** Turn a corner or slip over a hill. Buildings and tall vehicles can block the view. Bridges can hide you from the helicopter. After about two seconds out of sight, the search timer starts. Patrols check likely exits from the last sighting, marked by a cyan circle on the map. Avoid tricks and blocking traffic while the timer runs.
 
-A brief glimpse from a distance pauses the timer. A close patrol or a sustained sighting restarts the chase at your reduced heat, with a minimum of 50%. Stay hidden until the timer ends to earn the escape bonus.
+A brief glimpse from a distance pauses the timer. A close patrol or a sustained sighting restarts the chase at your reduced heat, with a minimum of 40%. Stay hidden until the timer ends to earn the escape bonus.
 
 **Watch the pass.** A patrol can pull alongside on a clear road, get ahead and slow down across your lane. The crew calls the passing side. Leave space, take a turn or steer into the open lane. The SUV commits to its line, so a late change of direction can wrong-foot it.
 
@@ -245,10 +245,10 @@ In Settings, use **Radio voices** to change the level of the voices and static s
 
 ### Hooligan Mode meetups and rep
 
-Hooligan Mode has five stages. The standard route alternates between wheelie checkpoints and donut zones, starting with a checkpoint. Follow the green line and clear the objective to bank rep. You can clear a stage during a chase.
+Hooligan Mode has five stages. The standard route alternates between checkpoints and donut zones, starting with a checkpoint. Follow the green line and clear the objective to bank rep. You can clear a stage during a chase.
 
-- **Checkpoint** — Lift the front wheel with **Space** just before the yellow posts. Cross the line between them on the rear wheel. If you miss, turn back and try from the other side.
-- **Donut zone** — Slow down inside the circle. Hold **Shift** and steer either way for one full turn. Stay inside until the bar fills.
+- **Checkpoint** — Ride between the yellow posts in either direction for 350 rep plus your placement reward. For an optional 200 rep bonus, hold **Space** just before the posts and cross on the rear wheel. The heat multiplier applies to the bonus too.
+- **Donut zone** — A full donut inside the circle is required. Slow down, hold **Shift** and steer either way for one full turn. Stay inside until the bar fills.
 
 On open straights, watch for **Space** to wheelie and **Shift** to boost. **X** appears as you turn into a corner. Each prompt gets eight seconds of visible time across suitable stretches of road and can return until you perform the move. The donut controls appear at the destination.
 

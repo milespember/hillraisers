@@ -82,7 +82,7 @@ await p.evaluate(()=>{
  q.place(startLane,false);q.resetActors();q.keys.ShiftLeft=q.keys.KeyA=true
  // Hold the simulation at dispatch. Web Audio runs in real time even
  // when the test fast-forwards through a lesson and the heat warnings.
- for(let i=0;i<160&&q.state.heat<50;i++)advance(.1)
+ for(let i=0;i<160&&!q.wanted.active;i++)advance(.1)
 })
 await p.waitForFunction(()=>{
  q.radio.tick(.03)

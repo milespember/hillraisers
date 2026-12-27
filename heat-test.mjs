@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {Wanted,thresholds} from './src/heat.js'
+import {Wanted,thresholds,RESPONSE,WARNING} from './src/heat.js'
 import {heatRate} from './src/pursuit.js'
 const dt=1/120
 const w=new Wanted()
@@ -33,14 +33,16 @@ assert(heatRate({v:0},1)>0&&heatRate({v:0},5)<0,'A single traffic jam has a fini
 
 // The first patrol should still arrive early. Sustained, close high-speed
 // evasion eventually reaches the top even without extra offences.
-ride(35,cruise);assert(!w.active)
-ride(2,cruise);assert.equal(w.level,1)
+assert.equal(WARNING,32)
+assert.deepEqual(thresholds,[0,40,62,74,87,100])
+ride(28.6,cruise);assert(!w.active)
+ride(.1,cruise);assert.equal(w.level,1)
 const alert=w.heat
 ride(30,fast)
 assert(!w.engaged&&!w.searching&&w.heat===alert,'No free escape or speed tax before contact')
 ride(20,0,12)
 assert.equal(w.heat,alert,'No automatic escalation while pinned')
-ride(30,fast,22);assert.equal(w.level,2)
+ride(54,fast,22);assert.equal(w.level,2)
 ride(35,fast,22);assert.equal(w.level,3)
 ride(60,fast,22);assert.equal(w.level,5)
 
@@ -48,9 +50,9 @@ ride(60,fast,22);assert.equal(w.level,5)
 // the pursuit. Closing the gap makes offences count again.
 ride(1,fast,65);assert.equal(w.heat,100)
 ride(5,fast,65);assert(w.heat>91&&w.heat<94&&w.level===4)
-ride(30,fast,65);assert.equal(w.heat,50)
+ride(40,fast,65);assert.equal(w.heat,RESPONSE)
 assert(w.engaged&&!w.searching&&w.level===1)
-ride(3,fast,20);assert(w.heat>51)
+ride(3,fast,20);assert(w.heat>RESPONSE+1)
 const beforeTrick=w.heat
 w.add(4)
 assert.equal(w.heat,beforeTrick+2)
@@ -83,7 +85,7 @@ for(const level of [1,2,3,4,5]){
  const earned=w.heat
  ride(.7,0,35)
  assert(!w.searching&&!w.hiddenTime&&w.engaged)
- assert.equal(w.heat,Math.max(50,earned),'Recontact respects earned cooling')
+ assert.equal(w.heat,Math.max(RESPONSE,earned),'Recontact respects earned cooling')
  assert(w.level<level||level===1)
  // The new, lower response must give the correct search clock and reward.
  const current=w.level
@@ -124,10 +126,10 @@ ride(180,0,12);assert.equal(w.backup,2)
 assert(ride(15));assert.equal(w.backup,0)
 // Near contact must immediately resume boxing, even late in a search.
 w.startGetaway();ride(11)
-assert(w.searching&&w.heat<50)
+assert(w.searching&&w.heat<RESPONSE)
 assert(w.observe(true,12))
 w.advance(dt,0)
-assert(!w.searching&&w.heat===50&&w.level===1)
+assert(!w.searching&&w.heat===RESPONSE&&w.level===1)
 // The fifth sprint is a new full response, even while hiding at lower heat.
 for(const existing of [0,1,5]){
  w.reset()

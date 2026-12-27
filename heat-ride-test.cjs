@@ -22,20 +22,23 @@ await startRide()
 const ride=await page.evaluate(()=>{
  const {G,ctx,keys,wanted:w}=q
  const step=dt=>{ctx.time+=dt;for(const f of scoot.features)f.step?.(dt,ctx)}
- let ten,alert,arrival
+ let ten,alert,arrival,dispatchHeat,warning
  keys.ShiftLeft=keys.ArrowLeft=true
  for(let i=0;i<720&&G.mode==='ride';i++){
   q.frame(1/30,step,true)
   if(!ten&&G.elapsed>=10)ten=w.heat
-  if(!alert&&w.active)alert=G.elapsed
+  if(!warning&&w.heat>=32&&w.heat<40){q.hud();warning=document.getElementById('heatHint').textContent}
+  if(!alert&&w.active){alert=G.elapsed;dispatchHeat=w.heat}
   if(q.cops.length){arrival=G.elapsed;break}
  }
  delete keys.ShiftLeft;delete keys.ArrowLeft
- return {ten,alert,arrival,level:w.level,heat:w.heat}
+ return {ten,alert,arrival,dispatchHeat,warning,level:w.level,heat:w.heat}
 })
 console.log('Donuts and dispatch',ride)
 assert(ride.ten>28&&ride.ten<40)
-assert(ride.alert>13&&ride.alert<19&&ride.arrival>ride.alert)
+assert.match(ride.warning,/Patrol at 40%/)
+assert(ride.dispatchHeat>=40&&ride.dispatchHeat<41)
+assert(ride.alert>10&&ride.alert<16&&ride.arrival>ride.alert)
 assert.equal(ride.level,1)
 const pursuit=await page.evaluate(()=>{
  const {G,player:p,police,cops,air,wanted:w}=q,dt=1/120
@@ -94,7 +97,10 @@ assert(!clear.engaged&&clear.units===0&&clear.escapes===1&&clear.heat<20)
 // at low frame rates. Count the first real obstruction, then let it cool.
 const queues=await page.evaluate(()=>{
  const {G,player:p,ctx,police,wanted}=q
- q.clearCops();q.place(start,false)
+ // A collision in the donut run can leave the crash timer frozen during
+ // these manual steps. Start the queue test with an upright, active rider.
+ q.clearCops();q.crash.reset();q.place(start,false)
+ G.started=true
  const cars=ctx.traffic.cars,prior=cars.splice(0)
  for(const d of [2,7,12])cars.push({x:p.x,y:p.y,z:p.z-d,yaw:0,speed:0,who:2})
  const rows=[]
