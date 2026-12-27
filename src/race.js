@@ -3,7 +3,7 @@
 // loose until it is banked at a stage finish or by losing the police.
 import {cos,sqrt,abs,min,max,hypot,clamp,damp,dist,angle,wrap} from './maths.js'
 import {G,player} from './game.js'
-import {ringEdge,crossGate} from './rings.js'
+import {ringEdge,crossGate,wheelieBonus} from './rings.js'
 import {passingLane} from './driving.js'
 import {riders} from './channel.js'
 
@@ -161,7 +161,8 @@ export function createRace({squad,wanted,hunted,say,banner,tone,trick}){
  function arrive(){
   if(!leg?.meet.arrived||leg.closed||leg.arrivals.includes('you'))return null
   leg.arrivals.push('you')
-  const place=leg.arrivals.length,base=(PLACE[place-1]||40)+leg.meet.brief.reward
+  const extra=leg.meet.wheelie?wheelieBonus:0
+  const place=leg.arrivals.length,base=(PLACE[place-1]||40)+leg.meet.brief.reward+extra
   const pay=Math.round(base*multiplier())
   earn(base)
   // Whoever is still on the road is paid for the order they are in.
@@ -171,7 +172,7 @@ export function createRace({squad,wanted,hunted,say,banner,tone,trick}){
   leg.closed=true
   const hot=hunted(),banked=bank('Stage',hot?.5:1)
   if(stage>=STAGES)finale=true
-  return {place,pay,banked,hot,last:stage>=STAGES}
+  return {place,pay,bonus:extra*multiplier(),banked,hot,last:stage>=STAGES}
  }
  function standings(){
   return [{name:'You',you:true,score:Math.round(G.rep),color:'#ddff30'},...squad.map(a=>({name:a.who.name,score:Math.round(tally[a.id]),color:a.who.color}))]

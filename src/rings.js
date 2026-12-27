@@ -2,12 +2,14 @@ import {lifted} from './tricks.js'
 
 export const ringEdge=11.79
 export const DONUT=0,GATE=1
+export const wheelieBonus=200
 export const briefings=[
  {name:'Donut zone',reward:450},
  {name:'Checkpoint',reward:350}
 ]
 export function resetRing(m){
  m.misses=0
+ m.wheelie=false
  m.inside=m.missed=m.arrived=m.approached=false
  m.progress=m.turn=m.lastTwist=m.spinDir=0
 }
@@ -31,11 +33,11 @@ export function rideRing(m,p,d,dt,disabled,x0,z0){
  const valid=!disabled&&!p.deck
  if(m.kind===GATE){
   if(!valid){m.approached=false;return}
-  // Re-arm on a new approach, so leaving after a flat crossing counts once.
+  // Re-arm on a new approach after passing outside the posts.
   if(m.missed&&d<24&&Math.hypot(x0-m.x,z0-m.z)>d+.001)m.missed=false
   if(d<24)m.approached=true
   if(crossGate(m,p,x0,z0)){
-   if(!lifted(p))return miss(m)
+   m.wheelie=lifted(p)
    m.arrived=true;m.progress=1;m.missed=false
    return 'clear'
   }
