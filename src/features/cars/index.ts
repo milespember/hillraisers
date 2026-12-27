@@ -89,8 +89,20 @@ export const feature: Feature & { guests: typeof guests } = {
       beam(CREW_HEAD,rider.x+x,rider.y,rider.z+z,x,z,dark*.36*Math.max(0,1-3*(rider.pitch??0)));
       beam(CREW_TAIL,rider.x-x,rider.y,rider.z-z,-x,-z,dark*(rider.brake?.46:.11));
     }
-    fleet.parked(ctx.introLane); hinges.begin(); if (traffic) people.frame(ctx,traffic.cars);
-    if (traffic) for (const c of traffic.cars) { traffic.settle(c); if (ctx.introLane?.(c.x, c.z)) continue; if(c.flex){ hinges.draw(c,fleet,lit); continue; } /* where it is at the moment this picture shows, not at the last step */ const on = c.speed * ((c.owe || 0) - ((ctx as any).lag || 0)), X = c.x + c.sy * on, Z = c.z + c.cy * on; fleet.add(c.k, X, c.y, Z, c.q, 0, c.look, c.steer, c.spin, c.lamps | lit | (c.hazard > 0 ? SLOW : 0), c.here, false, c.doors, c.travel); if (lit) fleet.beam(c.k, X, c.y, Z, c.q, dark * c.here, !!(c.lamps & BRAKE)); } hinges.end(); if(traffic) parcels.frame(traffic.cars,cx,cz); for (const g of guests) g(dark, lit);
+    fleet.parked(ctx.introLane); hinges.begin(); parcels.begin();
+    if (traffic) people.frame(ctx,traffic.cars);
+    if (traffic) for (const c of traffic.cars) {
+      traffic.settle(c);
+      if (ctx.introLane?.(c.x, c.z)) continue;
+      if (c.flex) { hinges.draw(c,fleet,lit); continue; }
+      // Draw the decals only with their vehicle, at the same interpolated position.
+      const on = c.speed * ((c.owe || 0) - ((ctx as any).lag || 0)), X = c.x + c.sy * on, Z = c.z + c.cy * on;
+      fleet.add(c.k, X, c.y, Z, c.q, 0, c.look, c.steer, c.spin, c.lamps | lit | (c.hazard > 0 ? SLOW : 0), c.here, false, c.doors, c.travel);
+      if (c.parcel) parcels.add(c, X, Z, cx, cz);
+      if (lit) fleet.beam(c.k, X, c.y, Z, c.q, dark * c.here, !!(c.lamps & BRAKE));
+    }
+    hinges.end(); parcels.end();
+    for (const g of guests) g(dark, lit);
     for (const group of (ctx as any).patrolGroups ?? []) for(const unit of group) drawPatrol(fleet,unit,dark,lit);
     fleet.end();
   }
